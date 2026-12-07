@@ -48,6 +48,7 @@ legal-templates/
   scripts/
     fetch_templates.py        # Downloads .docx files from general.legal/resources/library
     convert_docx.py           # Converts .docx originals to markdown
+    check_conversion.py       # Fails if a template.md is missing any text or link from its .docx
   LICENSE                     # CC0 1.0 Universal
 ```
 

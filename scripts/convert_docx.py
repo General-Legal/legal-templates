@@ -73,16 +73,88 @@ def run_to_text(run):
     return text
 
 
+# Containers whose runs belong to the paragraph's visible text. python-docx's
+# Paragraph.runs only returns runs that are direct children of <w:p>, so text
+# inside any of these was silently dropped (hyperlink text, accepted tracked
+# insertions, content controls, smart tags).
+_PASS_THROUGH = {"ins", "smartTag", "customXml", "sdt", "sdtContent", "fldSimple", "moveTo", "dir", "bdo"}
+# Containers whose text is not part of the final document.
+_SKIP = {"del", "moveFrom", "pPr", "rPr", "proofErr", "bookmarkStart", "bookmarkEnd", "commentRangeStart", "commentRangeEnd"}
+_REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+
+
+def _link(text, url):
+    """Render an external link. Internal anchors (url None) stay plain text."""
+    if not url or not text.strip():
+        return text
+    return f"[{text}]({url})"
+
+
+def _inline_parts(elem, para):
+    """Yield markdown fragments for the inline content of ``elem`` in order.
+
+    Handles hyperlinks (<w:hyperlink> with an r:id for external links, or a
+    w:anchor for links inside the document), field-code hyperlinks
+    (HYPERLINK fields built from fldChar/instrText runs), and text nested in
+    tracked insertions or content controls. Deleted text is skipped, which is
+    the same as reading the document with all changes accepted.
+    """
+    from docx.text.run import Run
+
+    field = None  # {"instr": str, "result": [str], "phase": "instr"|"result"}
+    for child in elem.iterchildren():
+        tag = child.tag.split("}")[-1]
+        if tag in _SKIP:
+            continue
+        if tag == "r":
+            fld = child.find(f"{WML}fldChar")
+            if fld is not None:
+                kind = fld.get(f"{WML}fldCharType")
+                if kind == "begin":
+                    field = {"instr": "", "result": [], "phase": "instr"}
+                elif kind == "separate" and field is not None:
+                    field["phase"] = "result"
+                elif kind == "end" and field is not None:
+                    text = "".join(field["result"])
+                    m = re.match(r'\s*HYPERLINK\s+"([^"]+)"', field["instr"])
+                    yield _link(text, m.group(1)) if m and not field["instr"].strip().startswith("HYPERLINK \\l") else text
+                    field = None
+                continue
+            instr = child.find(f"{WML}instrText")
+            if instr is not None and field is not None and field["phase"] == "instr":
+                field["instr"] += instr.text or ""
+                continue
+            piece = run_to_text(Run(child, para))
+            if field is not None:
+                if field["phase"] == "result":
+                    field["result"].append(piece)
+                continue
+            yield piece
+        elif tag == "hyperlink":
+            inner = "".join(_inline_parts(child, para))
+            url = None
+            rid = child.get(_REL_ID)
+            if rid and rid in para.part.rels:
+                rel = para.part.rels[rid]
+                url = rel.target_ref if rel.is_external else None
+            yield _link(inner, url)
+        elif tag in _PASS_THROUGH:
+            yield from _inline_parts(child, para)
+    # A field that spans paragraphs (a table of contents) has no end here:
+    # keep whatever result text this paragraph holds.
+    if field is not None and field["phase"] == "result":
+        yield "".join(field["result"])
+
+
 def para_to_text(para):
-    """Assemble all runs in a paragraph into a single markdown string.
+    """Assemble a paragraph's visible text into a single markdown string.
 
     Adjacent <mark> tags and bold markers are merged so the output
     doesn't contain empty or redundant formatting spans.
     """
-    parts = [run_to_text(r) for r in para.runs]
-    text = "".join(parts)
+    text = "".join(_inline_parts(para._element, para))
     # Merge adjacent marks: </mark><mark> -> empty
-    text = re.sub(r"</mark>\s*<mark>", "", text)
+    text = re.sub(r"</mark>(\s*)<mark>", r"\1", text)
     # Merge adjacent bold: **** -> empty
     text = re.sub(r"\*\*\*\*", "", text)
     return text.strip()
@@ -125,11 +197,25 @@ def table_to_markdown(table):
     party labels like "Company") are converted to plain-text blocks
     instead, since their grid layout is not meaningful.
     """
+    from docx.table import _Cell
+
+    def own(el, tag):
+        """Descendants of ``el`` named ``tag`` that belong to ``el``'s own grid,
+        including those wrapped in content controls (<w:sdt>), which
+        python-docx's row.cells and table.rows do not see."""
+        for child in el.iterchildren():
+            name = child.tag.split("}")[-1]
+            if name == tag:
+                yield child
+            elif name in ("sdt", "sdtContent", "customXml"):
+                yield from own(child, tag)
+
     rows = []
-    for row in table.rows:
+    for tr in own(table._tbl, "tr"):
         cells = []
-        for cell in row.cells:
-            cell_text = cell.text.strip().replace("\n", " ")
+        for tc in own(tr, "tc"):
+            cell = _Cell(tc, table)
+            cell_text = " ".join(t for t in (para_to_text(p) for p in cell.paragraphs) if t)
             cells.append(cell_text)
         rows.append(cells)
 
@@ -163,11 +249,13 @@ def signature_block(rows):
     values, so we deduplicate before rendering. Party headers are
     bolded, and field labels are rendered as a simple list.
     """
+    # Merged cells are already collapsed in table_to_markdown, so repeated
+    # labels here are real: each party has its own "By:", "Name:" and "Title:".
     seen = []
     for row in rows:
         for cell in row:
             text = cell.strip()
-            if text and text not in seen:
+            if text:
                 seen.append(text)
 
     lines = ["", "---", "**Signature Block**", ""]
@@ -212,30 +300,35 @@ def convert(docx_path):
     prev_blank = False
     counters = {}
 
-    for block in doc.element.body:
+    def body_blocks(parent):
+        for el in parent.iterchildren():
+            t = el.tag.split("}")[-1]
+            if t in ("sdt", "sdtContent", "customXml"):
+                yield from body_blocks(el)
+            else:
+                yield el
+
+    from docx.text.paragraph import Paragraph
+    from docx.table import Table
+
+    for block in body_blocks(doc.element.body):
         tag = block.tag.split("}")[-1]
 
         if tag == "tbl":
-            for t in doc.tables:
-                if t._element is block:
-                    md = table_to_markdown(t)
-                    if md:
-                        lines.append("")
-                        lines.append(md)
-                        lines.append("")
-                        prev_blank = True
-                    break
+            md = table_to_markdown(Table(block, doc._body))
+            if md:
+                lines.append("")
+                lines.append(md)
+                lines.append("")
+                prev_blank = True
             continue
 
         if tag != "p":
             continue
 
-        para = None
-        for p in doc.paragraphs:
-            if p._element is block:
-                para = p
-                break
-        if para is None:
+        para = Paragraph(block, doc._body)
+        # A table of contents is navigation for the Word file, not content.
+        if para.style is not None and para.style.name.lower().startswith("toc"):
             continue
 
         text = para_to_text(para)
