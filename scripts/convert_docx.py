@@ -332,6 +332,13 @@ def convert(docx_path):
             continue
 
         text = para_to_text(para)
+        # A page break on an otherwise empty paragraph (such as the one closing a
+        # template's cover page) becomes a horizontal rule, once.
+        if not text and block.find(f".//{WML}br[@{WML}type='page']") is not None:
+            if lines and lines[-1] != "---":
+                lines.extend(["", "---", ""])
+                prev_blank = True
+            continue
         if not text:
             if not prev_blank:
                 prev_blank = True
