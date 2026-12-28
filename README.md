@@ -6,7 +6,7 @@ These templates are provided in LLM-optimized markdown and original .docx format
 
 ## Attribution
 
-Each template opens with a cover page crediting General Legal, LLP, with the date the template was last updated and a disclaimer. Remove the cover page when you use a template to document a deal. The templates are released under CC0 1.0 Universal, so attribution isn't a legal requirement, but we ask that you keep the cover page in place when reproducing or redistributing the templates themselves.
+Each template opens with a cover page stating that it is released by General Legal, Inc. under CC0, the date the template was last updated, and a disclaimer. Remove the cover page when you use a template to document a deal. The templates are released under CC0 1.0 Universal, so attribution isn't a legal requirement, but we ask that you keep the cover page in place when reproducing or redistributing the templates themselves.
 
 ## Templates
 

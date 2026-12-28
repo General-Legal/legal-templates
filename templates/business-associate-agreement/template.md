@@ -2,11 +2,11 @@
 
 For AI SaaS companies that offer HIPAA-eligible services
 
-A template by General Legal, LLP
+Released by General Legal, Inc. under CC0.
 
 Template last updated: December 2026
 
-*This template was prepared and made publicly available by General Legal, LLP ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
+*This template was prepared by General Legal, LLP (the "Firm"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with the Firm. The Firm has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
 
 **Before you use this template:** Remove this cover page, fill in everything in [brackets], and delete any bracketed text that does not apply.
 

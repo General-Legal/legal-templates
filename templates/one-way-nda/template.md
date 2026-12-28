@@ -1,10 +1,10 @@
 **One-Way Non-Disclosure Agreement (Long Form) Template**
 
-A template by General Legal, LLP
+Released by General Legal, Inc. under CC0.
 
 Template last updated: December 2026
 
-*This template was prepared and made publicly available by General Legal, LLP ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
+*This template was prepared by General Legal, LLP (the "Firm"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with the Firm. The Firm has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
 
 **Before you use this template:** Remove this cover page, fill in everything in [brackets], and delete any bracketed text that does not apply.
 
@@ -13,6 +13,7 @@ Template last updated: December 2026
 **NON-DISCLOSURE AGREEMENT**
 
 **This Non-Disclosure Agreement **(the "***Agreement***") is between [Company Name] (the "Company") and the recipient identified on the signature page (the "***Recipient***"), effective as of the last date signed below (the "***Effective **Date***")**. **Each of the Company and Recipient may be referred to herein as a "***Party***" and, together, the "***Parties***"**. **The Company may disclose certain confidential information to the Recipient solely to [enable Recipient to evaluate or pursue a business relationship with the Company] (the "***Permitted Use***").
+
 1. **Definitions.**
     1. "***Affiliate***" means, with respect to a Party, any business entity that controls, is controlled by, or is under common control with that Party.
     2. "***Confidential Information***" means any nonpublic information the Company (or anyone on its behalf) provides to the Recipient, before or after the Effective Date, in any form (oral, written, graphic, visual, electronic, or otherwise), that is identified as confidential (orally or in writing, and, where practicable for written or tangible materials, marked or otherwise designated as "confidential") or that should reasonably be understood to be confidential based on the nature of the information and the circumstances of disclosure.
@@ -32,6 +33,7 @@ Template last updated: December 2026
 The parties have signed this Non-Disclosure Agreement as of the Effective Date.
 
 ---
+
 **Signature Block**
 
 - **Company:**

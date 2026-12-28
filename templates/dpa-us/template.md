@@ -1,10 +1,10 @@
 **US Data Processing Addendum Template**
 
-A template by General Legal, LLP
+Released by General Legal, Inc. under CC0.
 
 Template last updated: May 2026
 
-*This template was prepared and made publicly available by General Legal, LLP ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
+*This template was prepared by General Legal, LLP (the "Firm"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with the Firm. The Firm has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
 
 **Before you use this template:** Remove this cover page, fill in everything in [brackets], and delete any bracketed text that does not apply.
 
@@ -121,6 +121,7 @@ The total aggregate liability of either Party to the other Party, however arisin
 By signing below, the parties' duly authorized representatives agree to be legally bound by this DPA.
 
 ---
+
 **Signature Block**
 
 - **[Customer Name]	** By: Name: Title: Date:
@@ -131,6 +132,7 @@ By signing below, the parties' duly authorized representatives agree to be legal
 ---
 
 **Annex 1
+
 **
 
 **Data Processing Details**
@@ -204,6 +206,7 @@ The Parties acknowledge that Provider's retention, use and disclosure of persona
 ---
 
 **Annex 3
+
 Security Measures**
 
 Organizational management and personnel with assigned responsibility for the development, implementation and maintenance of the Provider's information security program.
@@ -235,6 +238,7 @@ Business resiliency/continuity and disaster recovery procedures designed to main
 ---
 
 **Annex 4
+
 List of Subprocessors**
 
 Customer approves Provider's engagement of the following Subprocessors to provide services under the Agreement:

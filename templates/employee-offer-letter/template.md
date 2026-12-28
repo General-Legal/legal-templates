@@ -1,22 +1,25 @@
 **Employee Offer Letter Template**
 
-A template by General Legal, LLP
+Released by General Legal, Inc. under CC0.
 
 Template last updated: December 2026
 
-*This template was prepared and made publicly available by General Legal, LLP ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
+*This template was prepared by General Legal, LLP (the "Firm"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with the Firm. The Firm has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
 
 **Before you use this template:** Remove this cover page, fill in everything in [brackets], and delete any bracketed text that does not apply. This template is written for employees based in California.
 
 ---
 
 [Company Name]
+
 [Date]
+
 Attn:[Employee Name]
 
 [Address]
 
 [Address]
+
 **Re:	Employment Terms**
 
 Hello [First Name]:
@@ -76,6 +79,7 @@ This letter, together with the Employee Confidential Information and Inventions 
 This offer is subject to (i) the Company completing a reference check with results satisfactory to the Company and (ii) your providing verification, satisfactory to the Company, that you are authorized to work in the United States. You agree to cooperate as reasonably requested and to promptly complete any forms or provide any documents the Company requests in order to satisfy these conditions.
 
 *	*	*
+
 If you wish to accept employment with the Company on the terms described above, please sign and date this letter and the Employee Confidential Information and Inventions Assignment Agreement attached as Exhibit A, and return both to me no later than [Response Deadline]. If you accept this offer, your anticipated start date will be [Start Date].
 
 We appreciate your consideration and look forward to the opportunity to work together in a successful and positive employment relationship.

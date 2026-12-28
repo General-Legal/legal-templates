@@ -1,10 +1,10 @@
 **One-Way Non-Disclosure Agreement (Short Form) Template**
 
-A template by General Legal, LLP
+Released by General Legal, Inc. under CC0.
 
 Template last updated: December 2026
 
-*This template was prepared and made publicly available by General Legal, LLP ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
+*This template was prepared by General Legal, LLP (the "Firm"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with the Firm. The Firm has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
 
 **Before you use this template:** Remove this cover page, fill in everything in [brackets], and delete any bracketed text that does not apply.
 
@@ -57,8 +57,11 @@ In consideration of the foregoing and the obligations set forth below, the parti
 (i) **DTSA Notice. **Pursuant to 18 U.S.C. § 1833(b), an individual shall not be held criminally or civilly liable under any federal or state trade secret law for the disclosure of a trade secret that is made (i) in confidence to a federal, state, or local government official, either directly or indirectly, or to an attorney, and solely for the purpose of reporting or investigating a suspected violation of law, or (ii) in a complaint or other document filed in a lawsuit or other proceeding, if such filing is made under seal.
 
 (j) **Headings. **Headings are for convenience only and do not affect interpretation of this Agreement.
+
 *[SIGNATURE PAGE FOLLOWS]*
+
 The parties have executed this Agreement by their duly authorized representatives with full rights, power, and authority to enter into and perform this Agreement.
+
 **[Company Name]**	**[Recipient Name]**
 
 By: ______________________________	By: ______________________________

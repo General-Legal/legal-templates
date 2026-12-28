@@ -1,10 +1,10 @@
 **Cookie Notice Template**
 
-A template by General Legal, LLP
+Released by General Legal, Inc. under CC0.
 
 Template last updated: June 2026
 
-*This template was prepared and made publicly available by General Legal, LLP ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
+*This template was prepared by General Legal, LLP (the "Firm"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with the Firm. The Firm has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
 
 **Before you use this template:** Remove this cover page, fill in everything in [brackets], and delete any bracketed text that does not apply.
 
@@ -62,6 +62,7 @@ We may use products and services** **provided by [FullStory] that employ softwar
 # Your choices
 
 Your options for controlling what information cookies and similar technologies collect about you include:
+
 1. **[Cookie Preference Dashboard. **You can change the cookie settings when you visit our Sites via our Cookie Banner that is displayed to you when you first visit our Sites, or at any time by visiting the Cookie Dashboard [Link]. Our Cookie Banner and Cookie Dashboard allow you to accept, refuse or manage the settings of all or some cookies:
     1. Strictly necessary cookies do not require your consent.
     2. When we deploy other cookies, you have the possibility to either accept or reject all cookies, or to allow the deployment of the categories of cookies you prefer, by clicking on the appropriate button (i.e. "accept all", "reject all" or "manage my settings").]
