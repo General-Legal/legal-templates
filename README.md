@@ -1,6 +1,6 @@
 # Legal Templates
 
-Attorney-drafted legal templates for startups and technology companies. Created by the attorneys at [General Legal](https://general.legal) and released under [CC0 1.0](LICENSE). Free for anyone to use, modify, and distribute for any purpose, without attribution.
+Legal templates for startups and technology companies, released by [General Legal, Inc.](https://general.legal) under [CC0 1.0](LICENSE). Free for anyone to use, modify, and distribute for any purpose, without attribution.
 
 These templates are provided in LLM-optimized markdown and original .docx formats. Text in [square brackets] marks fields to fill in or optional wording to keep or delete. Bracketed drafting notes explain choices to make and should be deleted when the template is completed.
 
