@@ -35,6 +35,8 @@ TEMPLATE_MAP = {
     "business-associate-agreement-baa": "business-associate-agreement",
     "mutual-non-disclosure-agreement-nda": "mutual-nda",
     "one-way-non-disclosure-agreement-nda": "one-way-nda",
+    "mutual-non-disclosure-agreement-nda-short-form": "mutual-nda-short-form",
+    "one-way-non-disclosure-agreement-nda-short-form": "one-way-nda-short-form",
     "cookie-notice": "cookie-notice",
     "privacy-policy-u-s-only": "privacy-policy-us",
     "privacy-policy-gdpr-enhanced": "privacy-policy-gdpr",

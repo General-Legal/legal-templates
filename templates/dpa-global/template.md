@@ -1,6 +1,18 @@
+**Global Data Processing Addendum Template**
+
+A template by General Legal, LLP
+
+Template last updated: May 2026
+
+*This template was prepared and made publicly available by General Legal, LLP ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.*
+
+**Before you use this template:** Remove this cover page, fill in everything in [brackets], and delete any bracketed text that does not apply.
+
+---
+
 **DATA PROCESSING ADDENDUM**
 
-The undersigned customer ("Customer") and [<mark>CompanyName</mark>] ("Provider") (each a "Party" and collectively the "Parties") enter into this Data Processing Addendum (including the annexes attached hereto, this "DPA") as of the date signed by both Parties and forms part of that certain [<mark>CUSTOMER AGREEMENT</mark>] dated [<mark>Effective Date of the Agreement</mark>] (as amended, the "Agreement") between the Parties.
+The undersigned customer ("Customer") and [Company Name] ("Provider") (each a "Party" and collectively the "Parties") enter into this Data Processing Addendum (including the annexes attached hereto, this "DPA") as of the date signed by both Parties and forms part of that certain [Customer Agreement] dated [Effective Date of the Agreement] (as amended, the "Agreement") between the Parties.
 
 **Definitions**
 
@@ -94,7 +106,7 @@ Customer will ensure that all Data Subjects have (i) been presented with all req
 
 Consent to Subprocessor Engagement. Customer specifically authorizes the engagement of Provider's Affiliates as Subprocessors and generally authorizes Provider to engage third parties as Subprocessors in accordance with this Section 7.
 
-Information about Subprocessors. Information about Subprocessors, including their functions and locations, is available in Annex 5 of this DPA/at [WEBSITE] (the "Subprocessor Site"). Provider may continue to use those Subprocessors already engaged by Provider as of the effective date of this DPA.
+Information about Subprocessors. Information about Subprocessors, including their functions and locations, is available in Annex 5 of this DPA/at [Website] (the "Subprocessor Site"). Provider may continue to use those Subprocessors already engaged by Provider as of the effective date of this DPA.
 
 Requirements for Subprocessor Engagement. When engaging any Subprocessor, Provider will enter into a written contract with such Subprocessor containing data protection obligations not less protective than those in this DPA with respect to Personal Data to the extent applicable to the nature of the services provided by such Subprocessor. Provider shall remain responsible for the performance of all obligations subcontracted to the Subprocessor and shall be liable for all acts and omissions of the Subprocessor to the same extent as Provider would have been had it performed the Processing itself.
 
@@ -139,63 +151,70 @@ By signing below, the parties' duly authorized representatives agree to be legal
 ---
 **Signature Block**
 
-- [Customer Name]	 By: Name:	 Title:	 Date:
-- [CompanyName] By: Name:	 Title:	 Date:
+- [Customer Name]**	** By: Name: Title: Date:
+- [Company Name] By: Name: Title: Date:
+
+---
 
 ---
 
 **Annex 1 
 Data Processing Details**
 
-**PROVIDER / 'DATA IMPORTER' DETAILS**
+**PROVIDER / "DATA IMPORTER" DETAILS**
 
-**Name:** [<mark>CompanyName</mark>]
+**Name: **[Company Name]
 
-**Address:** [<mark>INSERT</mark>]
+**Address: **[Insert]
 
-**Contact Details for Data Protection:** [<mark>Role</mark>] ‍[<mark>Email</mark>]
+**Contact Details for Data Protection: **[Role] ‍[Email Address]** **
 
-**Provider Activities:** [<mark>Brief Company description</mark>]
+**Provider Activities: **[Brief Company Description]
 
-**Role:** Processor (or Subprocessor, as applicable)
+**Role: **Processor (or Subprocessor, as applicable)
+
+**‍**
 
 **CUSTOMER / 'DATA EXPORTER' DETAILS**
 
-**Name:** The entity or other person who is a counterparty to the Agreement
+**Name: **The entity or other person who is a counterparty to the Agreement
 
-**Customer's address:** [<mark>INSERT</mark>]
+**Customer's address: **[Insert]
 
-**Customer's Contact Details for Data Protection:** [<mark>Role</mark>] ‍[<mark>Email</mark>] 
+**Customer's Contact Details for Data Protection: **[Role] ‍[Email Address]** **
 
-**Customer Activities:** Customer's activities relevant to this DPA are the use and receipt of the Services under and in accordance with, and for the purposes anticipated and permitted in, the Agreement as part of its ongoing business operations.
+**Customer Activities: **Customer's activities relevant to this DPA are the use and receipt of the Services under and in accordance with, and for the purposes anticipated and permitted in, the Agreement as part of its ongoing business operations.
 
-**Role:** Controller or Processor (as applicable)
+**Role: **Controller or Processor (as applicable)
 
-**Categories of Data Subjects:** Relevant Data Subjects include any Data Subjects whose Personal Data Customer causes Provider to Process in connection with the Services, including End-users and other users of Customer's products and services, and Customer's personnel (including employees and contractors) and other business contacts or representatives of Customer.
+**Categories of Data Subjects: **Relevant Data Subjects include any Data Subjects whose Personal Data Customer causes Provider to Process in connection with the Services, including End-users and other users of Customer's products and services, and Customer's personnel (including employees and contractors) and other business contacts or representatives of Customer.
 
-**Categories of Personal Data:** Relevant Personal Data includes any categories of Personal Data Customer causes Provider to Process as part of the provision of the Services, including:
+**Categories of Personal Data: **Relevant Personal Data includes any categories of Personal Data Customer causes Provider to Process as part of the provision of the Services, including:
 
-**Personal details -** for example any information that identifies the Data Subject, including name and contact information.
+**Personal details - **for example any information that identifies the Data Subject, including name and contact information.
 
-**Authentication details -** for example usernames, passwords or PIN codes used to access the Services, security questions, authentication tokens, and other access protocols.
+**Authentication details - **for example usernames, passwords or PIN codes used to access the Services, security questions, authentication tokens, and other access protocols.
 
-**Technological details -** for example internet protocol (IP) addresses, unique identifiers and numbers (including unique identifiers in tracking cookies or similar technology), pseudonymous identifiers, precise and imprecise location data, internet / application / program activity data, and device IDs and addresses.
+**Technological details - **for example internet protocol (IP) addresses, unique identifiers and numbers (including unique identifiers in tracking cookies or similar technology), pseudonymous identifiers, precise and imprecise location data, internet / application / program activity data, and device IDs and addresses.
 
 **Sensitive Categories of Data, and associated additional restrictions/safeguards:**
 
-**Categories of sensitive data:** None - as noted in Section 6(b) of the DPA, Customer agrees that Restricted Data, which includes 'sensitive data' (as defined in Clause 8.7 of the SCCs), must not be submitted to the Services without the Parties' prior written agreement.
+**Categories of sensitive data: **None - as noted in Section 6(b) of the DPA, Customer agrees that Restricted Data, which includes "sensitive data" (as defined in Clause 8.7 of the SCCs), must not be submitted to the Services without the Parties' prior written agreement.
 
-**Additional safeguards for sensitive data:** N/A
+**Additional safeguards for sensitive data: **N/A
 
-**Frequency of transfer:** Ongoing - as initiated by Customer in and through its use, or use on its behalf, of the Services.
+**Frequency of transfer: **Ongoing - as initiated by Customer in and through its use, or use on its behalf, of the Services.
 
-**Nature of the Processing:** Processing operations required in order to provide the Services and perform Provider's obligations in accordance with the Agreement and this DPA.
+**Nature of the Processing: **Processing operations required in order to provide the Services and perform Provider's obligations in accordance with the Agreement and this DPA.
 
-**Purpose of the Processing:** As necessary to provide the Services as initiated by Customer in its use thereof, and to comply with Customer's documented instructions as permitted under and in accordance with the terms of this DPA and the Agreement.
+**Purpose of the Processing: **As necessary to provide the Services as initiated by Customer in its use thereof, and to comply with Customer's documented instructions as permitted under and in accordance with the terms of this DPA and the Agreement.
 
-**Duration of Processing / Retention Period:** For the period determined in accordance with the Agreement and DPA, including Section 9 of the DPA.
+**Duration of Processing / Retention Period: **For the period determined in accordance with the Agreement and DPA, including Section 9 of the DPA.
 
-**Transfers to (sub)processors:** Transfers to Subprocessors are as, and for the purposes, described from time to time in the <mark>Subprocessor List (Annex 5) / Subprocessor Site</mark>.
+**Transfers to (sub)processors: **Transfers to Subprocessors are as, and for the purposes, described from time to time in the [Subprocessor List (Annex 5) / Subprocessor Site].
+
+---
+
 **Annex 2**
 
 **European Annex**
@@ -210,9 +229,9 @@ Data Processing Details**
 
 2.1. Provider, taking into account the nature of the Processing and the information available to Provider, shall provide reasonable assistance to Customer, at Customer's cost, upon Customer's written request, to the extent reasonably necessary and technically feasible, with any data protection impact assessments and prior consultations with Supervisory Authorities as may be required of Customer under Article 35 or Article 36 of the GDPR, in each case solely in relation to Processing of Personal Data by Provider.‍
 
-2.2. Except to the extent prohibited by applicable law, Customer will be fully responsible for all time spent by Provider (at Provider's then-current professional services rates) in Provider's provision of any cooperation and assistance provided to Customer under Paragraph 2.1, and shall on demand reimburse Provider for any such costs incurred by Provider.
+2.2. Except to the extent prohibited by applicable law, Customer will be fully responsible for all time spent by Provider (at Provider's then-current professional services rates) in Provider's provision of any cooperation and assistance provided to Customer under Paragraph 2.1 and shall on demand reimburse Provider for any such costs incurred by Provider.
 
-**3.RESTRICTED TRANSFERS**
+**3. RESTRICTED TRANSFERS *‍***
 
 *EU Restricted Transfers*
 
@@ -265,6 +284,9 @@ Data Processing Details**
 3.10. The audits described in Clauses 8.9(c) and 8.9(d) of the SCCs shall be subject to any relevant terms and conditions detailed in Section 8 of the DPA.
 
 3.11. Certification of deletion of Personal Data as described in Clauses 8.5 and 16(d) of the SCCs shall be provided only upon Customer's written request.
+
+---
+
 **Attachment 1**
 
 **To Annex 2 (European Annex)**
@@ -289,15 +311,15 @@ Where the SCCs apply in accordance with Paragraph 3.1 of Annex 2 (European Annex
 
 The following modules of the SCCs apply in the manner set out below (having regard to the role(s) of Customer under the Agreement and as set out in Annex 1 (Data Processing Details) to the DPA):
 
-(a)  Module Two of the SCCs applies to any EU Restricted Transfer and/or Swiss Restricted Transfer involving Processing of Personal Data in respect of which Customer is a Controller in its own right; and/or
+(a) Module Two of the SCCs applies to any EU Restricted Transfer and/or Swiss Restricted Transfer involving Processing of Personal Data in respect of which Customer is a Controller in its own right; and/or
 
-(b)  Module Three of the SCCs applies to any EU Restricted Transfer, UK Restricted Transfer and/or Swiss Restricted Transfer involving Processing of Personal Data in respect of which Customer is itself acting as a Processor on behalf of any other person.
+(b) Module Three of the SCCs applies to any EU Restricted Transfer, UK Restricted Transfer and/or Swiss Restricted Transfer involving Processing of Personal Data in respect of which Customer is itself acting as a Processor on behalf of any other person.
 
 3. POPULATION OF THE BODY OF THE SCCs
 
 3.1. For each Module of the SCCs, the following applies as and where applicable to that Module and the Clauses thereof:
 
-(a) The optional 'Docking Clause' in Clause 7 is not used and the body of that Clause 7 is left intentionally blank.
+(a) The optional "Docking Clause" in Clause 7 is not used and the body of that Clause 7 is left intentionally blank.
 
 (b) In Clause 9:
 
@@ -321,11 +343,11 @@ ii. OPTION 2 is not used and that optional language is deleted.
 
 4. POPULATION OF ANNEXES TO THE APPENDIX TO THE SCCs
 
-4.1.  Annex I to the Appendix to the SCCs is populated with the corresponding information detailed in Annex 1 (Data Processing Details) to the DPA, with:
+4.1. Annex I to the Appendix to the SCCs is populated with the corresponding information detailed in Annex 1 (Data Processing Details) to the DPA, with:
 
-(a) Customer being 'data exporter'; and
+(a) Customer being "data exporter"; and
 
-(b)  Provider being 'data importer'.
+(b)  Provider being "data importer".
 
 4.2. Part C of Annex I to the Appendix to the SCCs is populated as below:
 
@@ -363,7 +385,7 @@ return or deletion of Personal Data, as and where required; and the engagement o
 
 (i) Tables 1, 2 and 3 to the UK Transfer Addendum are deemed populated with the corresponding details set out in Annex 1 (Data Processing Details) and the foregoing provisions of this Attachment 1 (subject to the variations effected by the Mandatory Clauses described in (b) below); and‍
 
-(ii) Table 4 to the UK Transfer Addendum is completed by the box labelled 'Data Importer' being deemed to have been ticked.
+(ii) Table 4 to the UK Transfer Addendum is completed by the box labelled "Data Importer" being deemed to have been ticked.
 
 (b) Part 2 to the UK Transfer Addendum. The Parties agree to be bound by the Mandatory Clauses of the UK Transfer Addendum.‍
 
@@ -397,7 +419,10 @@ Giving Customer notice of Subprocessor engagements in accordance with Section 7 
 
 Customer may conduct audits, in accordance with Section 8 of the DPA, to help ensure that Provider's use of personal information is consistent with Provider's obligations under the State Privacy Laws.
 
-The Parties acknowledge that Provider's retention, use and disclosure of personal information authorized by Customer's instructions documented in the Agreement and this DPA are integral to Provider's provision of the Services and the business relationship between the Parties.
+Parties acknowledge that Provider's retention, use and disclosure of personal information authorized by Customer's instructions documented in the Agreement and this DPA are integral to Provider's provision of the Services and the business relationship between the Parties.
+
+---
+
 **Annex 4
 Security Measures**
 
@@ -426,13 +451,12 @@ Network security controls designed to protect systems from intrusion and limit t
 Vulnerability assessment, patch management and threat protection technologies, and scheduled monitoring procedures designed to identify, assess, mitigate and protect against identified security threats, viruses and other malicious code.
 
 Business resiliency/continuity and disaster recovery procedures designed to maintain service and/or recovery from foreseeable emergencies or disasters.
+
+---
+
 **Annex 5 
 List of Subprocessors**
 
 Customer approves Provider's engagement of the following Subprocessors to provide services pursuant to the Agreement:
 
-[<mark>Name of Subprocessor | Location(s) | Description of Processing / Services Performed</mark>]
-
----
-
-This template was prepared and made publicly available by General Legal, PC ("General Legal"). It is provided for general reference purposes only and does not constitute, and should not be construed as, legal advice, or an endorsement or review of any particular transaction in which it is used. Use of this template does not create an attorney-client relationship with General Legal. General Legal has not reviewed, and takes no position on, any modifications made to this document or the deal terms it is used to document.
+[Name of Subprocessor | Location(s) | Description of Processing / Services Performed]

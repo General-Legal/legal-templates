@@ -34,9 +34,9 @@ scripts/         # Fetch and conversion tooling
 
 **Template markdown (`template.md`)**
 
-- Wrap every field the user must customize in `<mark>` tags, e.g. `<mark>[COMPANY NAME]</mark>`. This is what makes the templates usable by both humans and LLMs.
+- Put every field the user must customize in square brackets with a descriptive Title Case name, e.g. `[Company Name]`, `[Email Address]`, `[Effective Date]`. Use lowercase brackets only for optional wording the user may keep or delete. Do not use highlighting, ALL-CAPS placeholders or blank lines.
 - Keep the heading hierarchy and section numbering of the source document intact.
-- Use plain markdown. No HTML beyond `<mark>`, and no template engines or variable syntax.
+- Use plain markdown. No HTML, and no template engines or variable syntax.
 - Preserve defined terms exactly as capitalized in the source ("Confidential Information", not "confidential information").
 
 **Template README (`README.md`)**
@@ -57,7 +57,7 @@ Follow the structure used by the existing templates: title, the `**Category:** /
    pip install -r scripts/requirements.txt
    python3 scripts/convert_docx.py
    ```
-4. Review the generated `template.md` by hand — conversion is not perfect. Check numbering, tables, and that every customizable field is wrapped in `<mark>`.
+4. Review the generated `template.md` by hand — conversion is not perfect. Check numbering, tables, and that every customizable field is in square brackets. Then run `python3 scripts/check_conversion.py` to confirm no text or links were dropped.
 5. Write `templates/<slug>/README.md` following the style guide above.
 6. Add a row to the template table in the root `README.md`, keeping it alphabetical.
 

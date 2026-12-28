@@ -2,27 +2,29 @@
 
 Attorney-drafted legal templates for startups and technology companies. Created by the attorneys at [General Legal](https://general.legal) and released under [CC0 1.0](LICENSE). Free for anyone to use, modify, and distribute for any purpose, without attribution.
 
-These templates are provided in LLM-optimized markdown and original .docx formats. Highlighted text (marked with `<mark>` tags in the markdown files) indicates fields that should be customized for your use.
+These templates are provided in LLM-optimized markdown and original .docx formats. Text in [square brackets] marks fields to fill in or optional wording to keep or delete. Bracketed drafting notes explain choices to make and should be deleted when the template is completed.
 
 ## Attribution
 
-These templates include a General Legal credit footnote. The templates are released under CC0 1.0 Universal, so retaining that footnote isn't a legal requirement, but we ask that you keep it in place when reproducing or adapting these documents.
+Each template opens with a cover page crediting General Legal, LLP, with the date the template was last updated and a disclaimer. Remove the cover page when you use a template to document a deal. The templates are released under CC0 1.0 Universal, so attribution isn't a legal requirement, but we ask that you keep the cover page in place when reproducing or redistributing the templates themselves.
 
 ## Templates
 
 | Template | Description |
 |----------|-------------|
 | [Advisor Agreement](templates/advisor-agreement/) | Advisor agreement covering advisory services, equity compensation, IP assignment, and confidentiality |
-| [Business Associate Agreement (BAA)](templates/business-associate-agreement/) | HIPAA-required contract between covered entities and business associates that handle protected health information |
+| [Business Associate Addendum (BAA)](templates/business-associate-agreement/) | HIPAA business associate addendum for AI SaaS companies that offer HIPAA-eligible services |
 | [Cookie Notice](templates/cookie-notice/) | Disclosure of cookie and tracking technology practices for websites and apps |
 | [Data Processing Addendum (U.S.)](templates/dpa-us/) | Processor-friendly DPA for U.S. personal data with security measures and state-privacy-law compliance |
 | [Data Processing Addendum (Global)](templates/dpa-global/) | Processor-friendly DPA for U.S., EU/EEA, UK, and Switzerland with GDPR-aligned obligations |
 | [Employee Offer Letter (California Exempt)](templates/employee-offer-letter/) | Offer letter for California exempt hires covering compensation, exempt-employee policies, and arbitration |
 | [Master Services Agreement (MSA)](templates/master-services-agreement/) | Tech-oriented MSA for companies deploying software and providing platform or integration services |
-| [Mutual Non-Disclosure Agreement](templates/mutual-nda/) | Two-way confidentiality agreement for parties sharing sensitive information while exploring a business relationship |
-| [One-Way Non-Disclosure Agreement](templates/one-way-nda/) | One-way confidentiality agreement protecting a single disclosing party's information |
-| [Privacy Policy (U.S. Only)](templates/privacy-policy-us/) | Privacy policy covering U.S. federal and state privacy laws including CCPA/CPRA |
-| [Privacy Policy (GDPR Enhanced)](templates/privacy-policy-gdpr/) | Multi-jurisdictional privacy policy covering both U.S. state laws and GDPR/UK GDPR |
+| [Mutual Non-Disclosure Agreement (Long Form)](templates/mutual-nda/) | Two-way confidentiality agreement for parties sharing sensitive information while exploring a business relationship |
+| [Mutual Non-Disclosure Agreement (Short Form)](templates/mutual-nda-short-form/) | Shorter two-way confidentiality agreement for exploratory discussions |
+| [One-Way Non-Disclosure Agreement (Long Form)](templates/one-way-nda/) | One-way confidentiality agreement protecting a single disclosing party's information |
+| [One-Way Non-Disclosure Agreement (Short Form)](templates/one-way-nda-short-form/) | Shorter one-way confidentiality agreement protecting a single disclosing party's information |
+| [Privacy Policy (Global)](templates/privacy-policy-gdpr/) | Privacy policy for a U.S. company covering U.S. state privacy laws plus the EU GDPR and UK GDPR |
+| [Privacy Policy (U.S.)](templates/privacy-policy-us/) | Privacy policy covering U.S. federal and state privacy laws including CCPA/CPRA |
 | [Terms of Use](templates/terms-of-use/) | Website terms of use covering access rights, IP protections, liability limits, and dispute resolution |
 
 ## Repository Structure
@@ -40,11 +42,13 @@ legal-templates/
     employee-offer-letter/
     master-services-agreement/
     mutual-nda/
+    mutual-nda-short-form/
     one-way-nda/
+    one-way-nda-short-form/
     privacy-policy-gdpr/
     privacy-policy-us/
     terms-of-use/
-  docx-originals/             # Original .docx source files
+  docx-originals/             # Final .docx files the markdown is converted from
   scripts/
     fetch_templates.py        # Downloads .docx files from general.legal/resources/library
     convert_docx.py           # Converts .docx originals to markdown

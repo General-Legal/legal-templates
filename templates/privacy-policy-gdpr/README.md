@@ -1,4 +1,4 @@
-# Privacy Policy (GDPR Enhanced)
+# Privacy Policy (Global)
 
 **Category:** Privacy & Compliance
 **Format:** Microsoft Word (.DOCX)
