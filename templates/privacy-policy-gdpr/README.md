@@ -1,4 +1,4 @@
-# Privacy Policy (Global)
+# Global Privacy Policy
 
 **Category:** Privacy & Compliance
 **Format:** Microsoft Word (.DOCX)

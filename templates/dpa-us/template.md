@@ -1,4 +1,4 @@
-**US Data Processing Addendum Template**
+**U.S. Data Processing Addendum Template**
 
 Released by General Legal, Inc. under CC0.
 

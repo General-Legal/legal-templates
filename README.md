@@ -15,17 +15,17 @@ Each template opens with a cover page stating that it is released by General Leg
 | [Advisor Agreement](templates/advisor-agreement/) | Advisor agreement covering advisory services, equity compensation, IP assignment, and confidentiality |
 | [Business Associate Addendum (BAA)](templates/business-associate-agreement/) | HIPAA business associate addendum for AI SaaS companies that offer HIPAA-eligible services |
 | [Cookie Notice](templates/cookie-notice/) | Disclosure of cookie and tracking technology practices for websites and apps |
-| [Data Processing Addendum (U.S.)](templates/dpa-us/) | Processor-friendly DPA for U.S. personal data with security measures and state-privacy-law compliance |
-| [Data Processing Addendum (Global)](templates/dpa-global/) | Processor-friendly DPA for U.S., EU/EEA, UK, and Switzerland with GDPR-aligned obligations |
 | [Employee Offer Letter (California Exempt)](templates/employee-offer-letter/) | Offer letter for California exempt hires covering compensation, exempt-employee policies, and arbitration |
+| [Global Data Processing Addendum (DPA)](templates/dpa-global/) | Processor-friendly DPA for U.S., EU/EEA, UK, and Switzerland with GDPR-aligned obligations |
+| [Global Privacy Policy](templates/privacy-policy-gdpr/) | Privacy policy for a U.S. company covering U.S. state privacy laws plus the EU GDPR and UK GDPR |
 | [Master Services Agreement (MSA)](templates/master-services-agreement/) | Tech-oriented MSA for companies deploying software and providing platform or integration services |
 | [Mutual Non-Disclosure Agreement (Long Form)](templates/mutual-nda/) | Two-way confidentiality agreement for parties sharing sensitive information while exploring a business relationship |
 | [Mutual Non-Disclosure Agreement (Short Form)](templates/mutual-nda-short-form/) | Shorter two-way confidentiality agreement for exploratory discussions |
 | [One-Way Non-Disclosure Agreement (Long Form)](templates/one-way-nda/) | One-way confidentiality agreement protecting a single disclosing party's information |
 | [One-Way Non-Disclosure Agreement (Short Form)](templates/one-way-nda-short-form/) | Shorter one-way confidentiality agreement protecting a single disclosing party's information |
-| [Privacy Policy (Global)](templates/privacy-policy-gdpr/) | Privacy policy for a U.S. company covering U.S. state privacy laws plus the EU GDPR and UK GDPR |
-| [Privacy Policy (U.S.)](templates/privacy-policy-us/) | Privacy policy covering U.S. federal and state privacy laws including CCPA/CPRA |
 | [Terms of Use](templates/terms-of-use/) | Website terms of use covering access rights, IP protections, liability limits, and dispute resolution |
+| [U.S. Data Processing Addendum (DPA)](templates/dpa-us/) | Processor-friendly DPA for U.S. personal data with security measures and state-privacy-law compliance |
+| [U.S. Privacy Policy](templates/privacy-policy-us/) | Privacy policy covering U.S. federal and state privacy laws including CCPA/CPRA |
 
 ## Repository Structure
 
