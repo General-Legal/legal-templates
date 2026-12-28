@@ -497,7 +497,7 @@ Where we share your personal information with third parties who are based outsid
 
 **Transfers to territories without an adequacy decision or UK approval.**
 
-We may transfer your personal information to countries or territories whose laws have **not* ***been deemed to provide such an adequate level of protection, or transfers to which are not so approved (e.g., the U.S., for recipients outside the EU-U.S. Data Privacy Framework or, for transfers from the UK, outside its UK Extension, see above).
+We may transfer your personal information to countries or territories whose laws have **not** been deemed to provide such an adequate level of protection, or transfers to which are not so approved (e.g., the U.S., for recipients outside the EU-U.S. Data Privacy Framework or, for transfers from the UK, outside its UK Extension, see above).
 
 However, in these cases:
 

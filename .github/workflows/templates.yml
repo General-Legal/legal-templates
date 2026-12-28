@@ -1,0 +1,81 @@
+name: Build templates and sync the website
+
+# The markdown in templates/ is the source of truth. This workflow:
+#   - on every pull request that touches a template: builds the Word files
+#     and uploads them as an artifact, so a reviewer can download the Word
+#     version of a change before merging it;
+#   - on every merge to main: builds them again and syncs them to the
+#     website's Template Library in Sanity (scripts/sync_sanity.py).
+#
+# The sync needs a repository secret SANITY_WRITE_TOKEN (an Editor token
+# from sanity.io/manage for project xv4zxkne). Without it the sync step
+# only prints what it would change.
+on:
+  pull_request:
+    paths:
+      - 'templates/**'
+      - 'scripts/build_docx.py'
+      - 'scripts/convert_docx.py'
+      - 'scripts/sync_sanity.py'
+      - 'scripts/sanity_targets.json'
+      - 'scripts/requirements.txt'
+      - '.github/workflows/templates.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'templates/**'
+      - 'scripts/build_docx.py'
+      - 'scripts/convert_docx.py'
+      - 'scripts/sync_sanity.py'
+      - 'scripts/sanity_targets.json'
+      - 'scripts/requirements.txt'
+      - '.github/workflows/templates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: templates-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      # Fails if any words from template.md are missing from the Word file.
+      - name: Build Word files
+        run: python3 scripts/build_docx.py --out build/docx
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: templates-docx
+          path: build/docx/*.docx
+          if-no-files-found: error
+
+      - name: Sync to the website (Sanity)
+        if: github.event_name != 'pull_request'
+        env:
+          SANITY_WRITE_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}
+        run: |
+          if [ -n "$SANITY_WRITE_TOKEN" ]; then
+            python3 scripts/sync_sanity.py --built build/docx --apply
+          else
+            echo "::warning::SANITY_WRITE_TOKEN is not set, so the website was not updated. Dry run:"
+            python3 scripts/sync_sanity.py --built build/docx
+          fi
+
+      - name: Dry run of the website sync
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/sync_sanity.py --built build/docx

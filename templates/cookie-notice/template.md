@@ -26,8 +26,7 @@ We use two broad categories of cookies: (1) first party cookies, served directly
 
 On the Sites, we use cookies and other tracking technologies in the following categories described in the table below.
 
-| **Type** | **Description** | **Who serves the cookies 
-**(link to privacy policy/site) | **How to control them** |
+| **Type** | **Description** | **Who serves the cookies (link to privacy policy/site)** | **How to control them** |
 | --- | --- | --- | --- |
 | *Advertising* | These cookies are used by advertising companies to collect information about how you use our Sites and other websites over time. These companies use this information to show you ads they believe will be relevant to you within our services and elsewhere, and to measure how the ads perform. | [Add] | [Add] |
 | *Analytics* | These cookies help us understand how our services are performing and being used. These cookies may work with web beacons included in emails we send to track which emails are opened and which links are clicked by recipients. | [Add] | [Add] |
@@ -57,7 +56,7 @@ We may use third-party software development kits ("SDKs") in our mobile applicat
 
 *Session-replay technologies*
 
-We may use products and services** **provided by [FullStory] that employ software code to record users' interactions with the Services in a manner that allows us to watch DVR-like replays of those user sessions. The replays include users' clicks, mobile app touches, mouse movements, scrolls [and keystrokes/key touches]* during those sessions. These replays help us diagnose usability problems and identify areas for improvement. [You can learn more about FullStory at out of session recording by FullStory at [https://www.fullstory.com/optout/](https://www.fullstory.com/optout/).]
+We may use products and services provided by [FullStory] that employ software code to record users' interactions with the Services in a manner that allows us to watch DVR-like replays of those user sessions. The replays include users' clicks, mobile app touches, mouse movements, scrolls [and keystrokes/key touches]* during those sessions. These replays help us diagnose usability problems and identify areas for improvement. [You can learn more about FullStory at out of session recording by FullStory at [https://www.fullstory.com/optout/](https://www.fullstory.com/optout/).]
 
 # Your choices
 

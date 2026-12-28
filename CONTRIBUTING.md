@@ -7,7 +7,7 @@ Thanks for your interest in improving these templates. This repository holds att
 - **Report a problem.** Typos, broken links, formatting errors, stale statutory references, or clauses that no longer reflect current law.
 - **Improve an existing template.** Clarify language, fix conversion artifacts, or bring a template in line with a recent legal development.
 - **Add a new template.** Propose it in an issue first so we can confirm scope and that an attorney is available to review it.
-- **Improve the tooling.** The scripts in `scripts/` fetch and convert the source `.docx` files.
+- **Improve the tooling.** The scripts in `scripts/` build the Word files from the markdown, sync them to the website, and import new `.docx` files.
 
 ## Before You Start
 
@@ -26,7 +26,7 @@ Open an issue before doing substantial work — a new template, a rewrite of a s
 templates/<template-slug>/
   README.md      # Overview, when to use it, key provisions
   template.md    # Full template text in LLM-optimized markdown
-docx-originals/  # Original .docx source files
+docx-originals/  # The .docx files each template was first imported from
 scripts/         # Fetch and conversion tooling
 ```
 
@@ -56,10 +56,14 @@ Follow the structure used by the existing templates: title, the `**Category:** /
    ```bash
    pip install -r scripts/requirements.txt
    python3 scripts/convert_docx.py
+   python3 scripts/check_conversion.py
    ```
 4. Review the generated `template.md` by hand — conversion is not perfect. Check numbering, tables, and that every customizable field is in square brackets. Then run `python3 scripts/check_conversion.py` to confirm no text or links were dropped.
 5. Write `templates/<slug>/README.md` following the style guide above.
 6. Add a row to the template table in the root `README.md`, keeping it alphabetical.
+7. To publish it on general.legal/library, create its entry in the Sanity Studio, then add it to `scripts/sanity_targets.json`. After that, edits to `template.md` reach the website automatically on merge.
+
+After a template is imported, edit its `template.md`, not the `.docx`: the Word download is built from the markdown.
 
 ## Pull Requests
 

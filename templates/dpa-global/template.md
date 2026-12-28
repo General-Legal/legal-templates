@@ -159,9 +159,9 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 ---
 
-**Annex 1 
+**Annex 1**
 
-Data Processing Details**
+**Data Processing Details**
 
 **PROVIDER / "DATA IMPORTER" DETAILS**
 
@@ -169,13 +169,13 @@ Data Processing Details**
 
 **Address: **[Insert]
 
-**Contact Details for Data Protection: **[Role] ‍[Email Address]** **
+**Contact Details for Data Protection: **[Role] [Email Address]** **
 
 **Provider Activities: **[Brief Company Description]
 
 **Role: **Processor (or Subprocessor, as applicable)
 
-**‍**
+****
 
 **CUSTOMER / 'DATA EXPORTER' DETAILS**
 
@@ -183,7 +183,7 @@ Data Processing Details**
 
 **Customer's address: **[Insert]
 
-**Customer's Contact Details for Data Protection: **[Role] ‍[Email Address]** **
+**Customer's Contact Details for Data Protection: **[Role] [Email Address]** **
 
 **Customer Activities: **Customer's activities relevant to this DPA are the use and receipt of the Services under and in accordance with, and for the purposes anticipated and permitted in, the Agreement as part of its ongoing business operations.
 
@@ -229,11 +229,11 @@ Data Processing Details**
 
 **2. DATA PROTECTION IMPACT ASSESSMENT AND PRIOR CONSULTATION**
 
-2.1. Provider, taking into account the nature of the Processing and the information available to Provider, shall provide reasonable assistance to Customer, at Customer's cost, upon Customer's written request, to the extent reasonably necessary and technically feasible, with any data protection impact assessments and prior consultations with Supervisory Authorities as may be required of Customer under Article 35 or Article 36 of the GDPR, in each case solely in relation to Processing of Personal Data by Provider.‍
+2.1. Provider, taking into account the nature of the Processing and the information available to Provider, shall provide reasonable assistance to Customer, at Customer's cost, upon Customer's written request, to the extent reasonably necessary and technically feasible, with any data protection impact assessments and prior consultations with Supervisory Authorities as may be required of Customer under Article 35 or Article 36 of the GDPR, in each case solely in relation to Processing of Personal Data by Provider.
 
 2.2. Except to the extent prohibited by applicable law, Customer will be fully responsible for all time spent by Provider (at Provider's then-current professional services rates) in Provider's provision of any cooperation and assistance provided to Customer under Paragraph 2.1 and shall on demand reimburse Provider for any such costs incurred by Provider.
 
-**3. RESTRICTED TRANSFERS *‍***
+**3. RESTRICTED TRANSFERS**
 
 *EU Restricted Transfers*
 
@@ -241,7 +241,7 @@ Data Processing Details**
 
 (a) populated in accordance with Part 1 of Attachment 1 to Annex 2 (European Annex); and
 
-‍(b) entered into by the Parties and incorporated by reference into this DPA.
+(b) entered into by the Parties and incorporated by reference into this DPA.
 
 *UK Restricted Transfers*
 
@@ -249,7 +249,7 @@ Data Processing Details**
 
 (a) varied to address the requirements of the UK GDPR in accordance with the UK Transfer Addendum and populated in accordance with Part 2 of Attachment 1 to Annex 2 (European Annex); and
 
-‍(b) entered into by the Parties and incorporated by reference into this DPA.
+(b) entered into by the Parties and incorporated by reference into this DPA.
 
 *Swiss Restricted Transfers*
 
@@ -261,7 +261,7 @@ Data Processing Details**
 
 (c) Nothing in any applicable SCCs (as deemed amended pursuant to this Paragraph 3.3) should be interpreted or construed in such a way as would limit or exclude the rights of Data Subjects under Clause 18(c) of those SCCs (as deemed amended pursuant to this Paragraph 3.3) to bring legal proceedings before the courts in Switzerland where Switzerland is that Data Subject's place of habitual residence.
 
-*‍Adoption of new transfer mechanism*
+*Adoption of new transfer mechanism*
 
 3.4. Provider may, on notice, vary this DPA and replace the relevant SCCs with:
 
@@ -269,7 +269,7 @@ Data Processing Details**
 
 (b) another valid transfer mechanism, other than the SCCs, that Provider reasonably determines is necessary to maintain compliance with Chapter V of the GDPR for the relevant transfer(s) and that does not materially diminish the data protection safeguards for Personal Data under this DPA.
 
-*‍Provision of full-form SCCs*
+*Provision of full-form SCCs*
 
 3.5. In respect of any given Restricted Transfer, if requested of Customer by a Supervisory Authority, Data Subject or further Controller (where applicable) - on specific written request (made to the contact details set out in Annex 1 (Data Processing Details); accompanied by suitable supporting evidence of the relevant request), and to the extent required to evidence Customer's compliance with Applicable Data Protection Laws, Provider shall provide Customer within a reasonable time with an executed version of the relevant set(s) of SCCs responsive to the request made of Customer (amended and populated in accordance with Attachment 1 to Annex 2 (European Annex) in respect of the relevant Restricted Transfer) for countersignature by Customer, onward provision to the relevant requestor and/or storage.
 
@@ -377,7 +377,7 @@ notification of Information Security Incidents to Provider;
 
 return or deletion of Personal Data, as and where required; and the engagement of further Subprocessors.
 
-**‍PART 2: UK RESTRICTED TRANSFERS**
+**PART 2: UK RESTRICTED TRANSFERS**
 
 1. UK TRANSFER ADDENDUM
 
@@ -385,11 +385,11 @@ return or deletion of Personal Data, as and where required; and the engagement o
 
 (a) Part 1 to the UK Transfer Addendum. As permitted by Section 17 of the UK Transfer Addendum, the Parties agree:
 
-(i) Tables 1, 2 and 3 to the UK Transfer Addendum are deemed populated with the corresponding details set out in Annex 1 (Data Processing Details) and the foregoing provisions of this Attachment 1 (subject to the variations effected by the Mandatory Clauses described in (b) below); and‍
+(i) Tables 1, 2 and 3 to the UK Transfer Addendum are deemed populated with the corresponding details set out in Annex 1 (Data Processing Details) and the foregoing provisions of this Attachment 1 (subject to the variations effected by the Mandatory Clauses described in (b) below); and
 
 (ii) Table 4 to the UK Transfer Addendum is completed by the box labelled "Data Importer" being deemed to have been ticked.
 
-(b) Part 2 to the UK Transfer Addendum. The Parties agree to be bound by the Mandatory Clauses of the UK Transfer Addendum.‍
+(b) Part 2 to the UK Transfer Addendum. The Parties agree to be bound by the Mandatory Clauses of the UK Transfer Addendum.
 
 1.2. In relation to any UK Restricted Transfer to which they apply, where the context permits and requires, any reference in the DPA to the SCCs shall be read as a reference to those SCCs as varied in the manner set out in Paragraph 1.1 of this Part 2.
 
@@ -425,9 +425,9 @@ Parties acknowledge that Provider's retention, use and disclosure of personal in
 
 ---
 
-**Annex 4
+**Annex 4**
 
-Security Measures**
+**Security Measures**
 
 Organizational management and personnel with assigned responsibility for the development, implementation and maintenance of the Provider's information security program.
 
@@ -457,9 +457,9 @@ Business resiliency/continuity and disaster recovery procedures designed to main
 
 ---
 
-**Annex 5 
+**Annex 5**
 
-List of Subprocessors**
+**List of Subprocessors**
 
 Customer approves Provider's engagement of the following Subprocessors to provide services pursuant to the Agreement:
 
