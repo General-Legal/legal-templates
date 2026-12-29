@@ -1,0 +1,31 @@
+{
+  "_comment": "Which Sanity 'template' entry (by slug) each repo template feeds. 'file' replaces the entry's single download. 'pack' entries list several repo templates; the website then shows each as its own download plus a 'Download all (.zip)'. A repo template not listed here is built but not synced.",
+  "file": {
+    "advisor-agreement": "advisor-agreement",
+    "business-associate-agreement": "business-associate-agreement-baa",
+    "cookie-notice": "cookie-notice",
+    "dpa-us": "data-processing-addendum-dpa",
+    "dpa-global": "data-processing-addendum-dpa-u-s-and-european-personal-data",
+    "employee-offer-letter": "employee-offer-letter",
+    "master-services-agreement": "master-services-agreement-msa",
+    "privacy-policy-us": "privacy-policy-u-s-only",
+    "privacy-policy-gdpr": "privacy-policy-gdpr-enhanced",
+    "terms-of-use": "terms-of-use"
+  },
+  "pack": {
+    "mutual-non-disclosure-agreement-nda": {
+      "zip_name": "Mutual Non-Disclosure Agreement Templates - General Legal",
+      "documents": [
+        {"template": "mutual-nda", "title": "Mutual NDA (Long Form)"},
+        {"template": "mutual-nda-short-form", "title": "Mutual NDA (Short Form)"}
+      ]
+    },
+    "one-way-non-disclosure-agreement-nda": {
+      "zip_name": "One-Way Non-Disclosure Agreement Templates - General Legal",
+      "documents": [
+        {"template": "one-way-nda", "title": "One-Way NDA (Long Form)"},
+        {"template": "one-way-nda-short-form", "title": "One-Way NDA (Short Form)"}
+      ]
+    }
+  }
+}

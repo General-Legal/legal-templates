@@ -43,7 +43,7 @@ You can download a printable copy of this Privacy Policy here.
 
 **Your choices**
 
-**Other sites and services **
+**Other sites and services** 
 
 **Security**
 
@@ -67,9 +67,9 @@ You can download a printable copy of this Privacy Policy here.
 
 **Demographic data**, such as your city, state, country of residence, postal code, and age.
 
-**Profile data**,** **such as the username and password that you may set to establish an online account on the Service, date of birth, redemption code, biographical details, photograph or picture, links to your profiles on social networks, interests, preferences, information about your participation in our contests, promotions, or surveys, and any other information that you add to your account profile.
+**Profile data**, such as the username and password that you may set to establish an online account on the Service, date of birth, redemption code, biographical details, photograph or picture, links to your profiles on social networks, interests, preferences, information about your participation in our contests, promotions, or surveys, and any other information that you add to your account profile.
 
-**Communications data **based on our exchanges with you, including when you contact us through the Service, [communicate with us via chat features,] social media, or otherwise.
+**Communications data** based on our exchanges with you, including when you contact us through the Service, [communicate with us via chat features,] social media, or otherwise.
 
 **Transactional data**, such as information relating to or needed to complete your orders on or through the Service, including order numbers and transaction history.
 
@@ -87,13 +87,13 @@ You can download a printable copy of this Privacy Policy here.
 
 **Promotion data**, including information you share when you enter a competition or promotion, or complete a survey. Please note that if you participate in a sweepstakes, contest or giveaway through the Service, we may ask you for your contact data to notify you if you win or not, to verify your identity, determine your eligibility, and/or to send you prizes. In some situations, we may need additional information as a part of the entry process, such as a prize selection choice. These sweepstakes and contests are voluntary. We recommend that you read the rules and other relevant information for each sweepstakes and contest that you enter.
 
-**Other data **not specifically listed here, which we will use as described in this Privacy Policy or as otherwise disclosed at the time of collection.
+**Other data** not specifically listed here, which we will use as described in this Privacy Policy or as otherwise disclosed at the time of collection.
 
 ## Third-party sources. We may combine personal information we receive from you with personal information falling within one of the categories identified above that we obtain from other sources, such as:
 
 ## Public sources, such as government agencies, public records, social media platforms, and other publicly available sources.
 
-**Data providers, **such as information services and data licensors.
+**Data providers,** such as information services and data licensors.
 
 **Partners**, such as marketing partners and event co-sponsors.
 
@@ -107,17 +107,17 @@ You can download a printable copy of this Privacy Policy here.
 
 ## Automatic data collection. We, our service providers, and our business partners may automatically log information about you, your computer or mobile device, and your interaction over time with the Service, our communications and other online services, such as:
 
-**Device data**,** **such as your computer or mobile device's operating system type and version, manufacturer and model, browser type, screen resolution, RAM and disk size, CPU usage, device type (e.g., phone, tablet), IP address, unique identifiers (including identifiers used for advertising purposes), language settings, mobile device carrier, radio/network information (e.g., Wi-Fi, LTE, 3G), and general location information such as city, state or geographic area.
+**Device data**, such as your computer or mobile device's operating system type and version, manufacturer and model, browser type, screen resolution, RAM and disk size, CPU usage, device type (e.g., phone, tablet), IP address, unique identifiers (including identifiers used for advertising purposes), language settings, mobile device carrier, radio/network information (e.g., Wi-Fi, LTE, 3G), and general location information such as city, state or geographic area.
 
 **Online activity data**, such as pages or screens you viewed, how long you spent on a page or screen, the website you visited before browsing to the Service, navigation paths between pages or screens, information about your activity on a page or screen, access times and duration of access, and whether you have opened our emails or clicked links within them.
 
 **[Precise geolocation/Location] data** when you authorize [our mobile application/the Service] to access your device's location.
 
-**Communication interaction data **such** **as your interactions with our email, text or other communications (e.g., whether you open and/or forward emails) - we may do this through use of pixel tags (which are also known as clear GIFs), which may be embedded invisibly in our emails.
+**Communication interaction data** such as your interactions with our email, text or other communications (e.g., whether you open and/or forward emails) - we may do this through use of pixel tags (which are also known as clear GIFs), which may be embedded invisibly in our emails.
 
 ## For more information concerning our automatic collection of data, please see the Tracking & Other Technologies section below.
 
-**Data about others. **We may offer features that help users invite their friends or contacts to use the Service, and we may collect contact details about these invitees so we can deliver their invitations. Please do not refer someone to us or share their contact details with us unless you have their permission to do so.
+**Data about others.** We may offer features that help users invite their friends or contacts to use the Service, and we may collect contact details about these invitees so we can deliver their invitations. Please do not refer someone to us or share their contact details with us unless you have their permission to do so.
 
 # Tracking & Other Technologies
 
@@ -205,27 +205,27 @@ When we no longer require the personal information we have collected about you, 
 
 We may share your personal information with the following parties (or as otherwise described in this Privacy Policy, in other applicable notices, or at the time of collection).
 
-**Affiliates. **Our corporate parent, subsidiaries, and affiliates.
+**Affiliates.** Our corporate parent, subsidiaries, and affiliates.
 
-**Service providers.** Third parties** **that provide services on our behalf or help us operate the Service or our business (such as hosting, information technology, customer support, [AI providers, such as online chat functionality providers and other providers of generative AI technologies such as OpenAI], email delivery, marketing, consumer research and website analytics).
+**Service providers.** Third parties that provide services on our behalf or help us operate the Service or our business (such as hosting, information technology, customer support, [AI providers, such as online chat functionality providers and other providers of generative AI technologies such as OpenAI], email delivery, marketing, consumer research and website analytics).
 
 **Payment processors**. Any payment card information you use to make a purchase on the Service is collected and processed directly by our payment processors, [such as PayPal. PayPal may use your payment data in accordance with its privacy policy, [https://www.paypal.com/us/legalhub/paypal/privacy-full](https://www.paypal.com/us/legalhub/paypal/privacy-full). You may also sign up to be billed by your mobile communications provider, who may use your payment data in accordance with their privacy policies.] / [such as Stripe. Stripe may use your payment data in accordance with its privacy policy, https://stripe.com/privacy.]
 
-**Advertising partners. **Third-party advertising companies for the interest-based advertising purposes described above.
+**Advertising partners.** Third-party advertising companies for the interest-based advertising purposes described above.
 
-**Third parties designated by you. **We may share your personal information with third parties where you have instructed us or provided your consent to do so.** **
+**Third parties designated by you.** We may share your personal information with third parties where you have instructed us or provided your consent to do so. 
 
-**Partners. **Third parties** **with whom we partner, including parties with whom we co-sponsor events or promotions, with whom we jointly offer products or services, or whose products or services may be of interest to you.
+**Partners.** Third parties with whom we partner, including parties with whom we co-sponsor events or promotions, with whom we jointly offer products or services, or whose products or services may be of interest to you.
 
 **Linked third-party services**. If you log into the Service with, or otherwise link your Service account to, a social media or other third-party service, we may share your personal information with that third-party service. The third party's use of the shared information will be governed by its privacy policy and the settings associated with your account with the third-party service.
 
 **Professional advisors.** Professional advisors, such as lawyers, auditors, bankers and insurers, in the course of the professional services that they render to us.
 
-**Authorities and others. **Law enforcement, government authorities, and private parties, as we believe in good faith to be necessary or appropriate for the Compliance and protection purposes described above.
+**Authorities and others.** Law enforcement, government authorities, and private parties, as we believe in good faith to be necessary or appropriate for the Compliance and protection purposes described above.
 
 **Business transferees**. We may disclose personal information in the context of actual or prospective business transactions (*e.g.,* investments in [Company Name], financing of [Company Name], public stock offerings, or the sale, transfer or merger of all or part of our business, assets or shares). For example, we may need to share certain personal information with prospective counterparties and their advisors. We may also disclose your personal information to an acquirer, successor, or assignee of [Company Name] as part of any merger, acquisition, sale of assets, or similar transaction, and/or in the event of an insolvency, bankruptcy, or receivership in which personal information is transferred to one or more third parties as one of our business assets.
 
-**Other users and the public. **Your profile and other user-generated content and input data (except for messages) [are/may be] visible to other users of the Service and the public. For example, other users of the Service or the public may have access to your information if you choose to make your profile or other personal information available to them through the Service, such as when you provide comments, reviews, survey responses, or share other content. This information can be seen, collected and used by others, including being cached, copied, screen captured or stored elsewhere by others (e.g., search engines), and we are not responsible for any such use of this information.
+**Other users and the public.** Your profile and other user-generated content and input data (except for messages) [are/may be] visible to other users of the Service and the public. For example, other users of the Service or the public may have access to your information if you choose to make your profile or other personal information available to them through the Service, such as when you provide comments, reviews, survey responses, or share other content. This information can be seen, collected and used by others, including being cached, copied, screen captured or stored elsewhere by others (e.g., search engines), and we are not responsible for any such use of this information.
 
 # Your choices
 
@@ -295,7 +295,7 @@ This section describes how we collect, use, and share Personal Information of re
 
 For purposes of this section, the term "**Personal Information**" has the meaning given to "personal data", "personal information" or other similar terms and "**Sensitive Personal Information**" has the meaning given to "sensitive personal information," "sensitive data", or other similar terms in the State Privacy Laws, except that in neither case does such term include information exempted from the scope of the State Privacy Laws. In some cases, we may provide a different privacy notice to certain categories of residents of these states, [such as job applicants], in which case that notice will apply instead of this section.
 
-**Your privacy rights. **The State Privacy Laws may provide residents with some or all of the rights listed below. However, these rights are not absolute and some State Privacy Laws do not provide these rights to their residents. Therefore, we may decline your request in certain cases as permitted by law.
+**Your privacy rights.** The State Privacy Laws may provide residents with some or all of the rights listed below. However, these rights are not absolute and some State Privacy Laws do not provide these rights to their residents. Therefore, we may decline your request in certain cases as permitted by law.
 
 **Information.** You can request the following information about how we have collected and used your Personal Information:
 
@@ -313,11 +313,11 @@ The categories of third parties to whom the Personal Information was sold, share
 
 **Access**. You can request a copy of the Personal Information that we have collected about you.
 
-**Appeal. **You can appeal our denial of any request validly submitted. To appeal, email [Email Address] with the subject line "Privacy Request Appeal."
+**Appeal.** You can appeal our denial of any request validly submitted. To appeal, email [Email Address] with the subject line "Privacy Request Appeal."
 
-**Correction. **You can ask us to correct inaccurate Personal Information that we have collected about you.
+**Correction.** You can ask us to correct inaccurate Personal Information that we have collected about you.
 
-**Deletion. **You can ask us to delete the Personal Information that we have collected from or about you.
+**Deletion.** You can ask us to delete the Personal Information that we have collected from or about you.
 
 **List of third parties.** Residents of some states, such as Minnesota and Oregon, can request a list of the specific third parties to which we have disclosed their Personal Information. Where the law permits, we may instead provide a list of the third parties to which we have disclosed any consumers' Personal Information.
 
@@ -325,9 +325,9 @@ The categories of third parties to whom the Personal Information was sold, share
 
 **Opt-out.**
 
-**Opt-out of certain processing for targeted advertising purposes. **[We may process Personal Information for targeted advertising purposes. You can opt out of certain processing of Personal Information for targeted advertising purposes.] / [We do not process your Personal Information for targeted advertising purposes].** **
+**Opt-out of certain processing for targeted advertising purposes.** [We may process Personal Information for targeted advertising purposes. You can opt out of certain processing of Personal Information for targeted advertising purposes.] / [We do not process your Personal Information for targeted advertising purposes]. 
 
-**Opt-out of or appeal profiling/automated decision-making. **[We may use your Personal Information to engage in profiling or to perform automated decision-making that [Description]. You can opt out of such automated processing or profiling.] / [We do not use your Personal Information to engage in profiling or to perform automated decision-making that results in significant financial impacts, significant impacts on housing, education, employment, health care, or criminal justice, or similarly significant impacts.] [California residents: If we use automated decision-making technology to make a significant decision about you, we will give you a notice before we use it. You can opt out of that use (or, where the law allows, appeal the decision to a human reviewer instead) and ask us for information about how we use it.]
+**Opt-out of or appeal profiling/automated decision-making.** [We may use your Personal Information to engage in profiling or to perform automated decision-making that [Description]. You can opt out of such automated processing or profiling.] / [We do not use your Personal Information to engage in profiling or to perform automated decision-making that results in significant financial impacts, significant impacts on housing, education, employment, health care, or criminal justice, or similarly significant impacts.] [California residents: If we use automated decision-making technology to make a significant decision about you, we will give you a notice before we use it. You can opt out of that use (or, where the law allows, appeal the decision to a human reviewer instead) and ask us for information about how we use it.]
 
 [DRAFTING NOTE: California's regulations on automated decision-making technology (Cal. Code Regs. tit. 11, § 7200 et seq.) apply to businesses that use it to make significant decisions about consumers, with compliance required by January 1, 2027. Keep the California sentence above only if they apply. Delete this note when completing the template.]
 
@@ -343,7 +343,7 @@ The categories of third parties to whom the Personal Information was sold, share
 
 **Nondiscrimination.** You are entitled to exercise the rights described above free from discrimination as prohibited by the State Privacy Laws.
 
-**Exercising your right to opt out of the "sale" or "sharing" of your Personal Information. **While we do not sell Personal Information for money, like many companies, we use services that help deliver interest-based ads to you as described above. The State Privacy Laws may classify our use of some of these services as "selling" or "sharing" your Personal Information with the advertising partners that provide the services. You can submit requests to opt out of tracking for targeted advertising purposes or other sales of Personal Information here: [Link], via email to [Email Address] or via phone by calling [Phone Number],** **or by broadcasting the Global Privacy Control ("GPC") signal. We honor GPC signals as valid opt-out requests for the sale or sharing of Personal Information, as required by applicable law. When we detect a GPC signal from your browser, we will treat it as a request to opt out of the sale or sharing of your Personal Information. [When we process a GPC signal, our website will show that your opt-out request has been honored.] For more information about GPC, visit [https://globalprivacycontrol.org/](https://globalprivacycontrol.org/). [Additional Opt-Out Preference Signal Details].
+**Exercising your right to opt out of the "sale" or "sharing" of your Personal Information.** While we do not sell Personal Information for money, like many companies, we use services that help deliver interest-based ads to you as described above. The State Privacy Laws may classify our use of some of these services as "selling" or "sharing" your Personal Information with the advertising partners that provide the services. You can submit requests to opt out of tracking for targeted advertising purposes or other sales of Personal Information here: [Link], via email to [Email Address] or via phone by calling [Phone Number], or by broadcasting the Global Privacy Control ("GPC") signal. We honor GPC signals as valid opt-out requests for the sale or sharing of Personal Information, as required by applicable law. When we detect a GPC signal from your browser, we will treat it as a request to opt out of the sale or sharing of your Personal Information. [When we process a GPC signal, our website will show that your opt-out request has been honored.] For more information about GPC, visit [https://globalprivacycontrol.org/](https://globalprivacycontrol.org/). [Additional Opt-Out Preference Signal Details].
 
 **Exercising other state privacy rights.** You may submit requests to exercise any of the other state privacy rights listed above at [Webform Link], by calling us toll-free at [Toll-Free Phone Number], or via email to [Email for Data Requests].
 
@@ -361,7 +361,7 @@ Under some State Privacy Laws, you may enable an authorized agent to make a requ
 
 **[Large language models**. We do not collect, use or sell Personal Information to train large language models.] [DRAFTING NOTE: Connecticut requires a privacy notice to state whether the business collects, uses or sells personal data to train large language models. Revise this statement if [Company Name] does. Delete this note when completing the template.]
 
-**Personal information that we collect, use and disclose. **We have summarized the Personal Information we collect, the purposes for which we collect it and the third parties to whom we may disclose it by reference below to both the categories defined in the ["Personal information we collect"] section of this Privacy Policy above and the categories of Personal Information specified in the CCPA (Cal. Civ. Code § 1798.140). This chart describes our practices currently and during the 12 months preceding the effective date of this Privacy Policy. Information you voluntarily provide to us, such as in free-form webforms, may contain other categories of Personal Information not described below.
+**Personal information that we collect, use and disclose.** We have summarized the Personal Information we collect, the purposes for which we collect it and the third parties to whom we may disclose it by reference below to both the categories defined in the ["Personal information we collect"] section of this Privacy Policy above and the categories of Personal Information specified in the CCPA (Cal. Civ. Code § 1798.140). This chart describes our practices currently and during the 12 months preceding the effective date of this Privacy Policy. Information you voluntarily provide to us, such as in free-form webforms, may contain other categories of Personal Information not described below.
 
 | **Personal Information ("PI") we collect** | **CCPA statutory category** | **Purposes** | **Categories of third parties to whom we "disclose" PI for a business purpose** | **Categories of third parties to whom we "sell" or "share" PI** |
 | --- | --- | --- | --- | --- |
@@ -371,7 +371,7 @@ Under some State Privacy Laws, you may enable an authorized agent to make a requ
 | [Insert] | [Insert] | [Insert] | [Insert] | [Insert] |
 | [Insert] | [Insert] | [Insert] | [Insert] | [Insert] |
 
-**Additional information for California residents.  **
+**Additional information for California residents.**  
 
 **Shine the Light law.** Under California's Shine the Light law (California Civil Code Section 1798.83), California residents may ask companies with whom they have formed a business relationship primarily for personal, family or household purposes to provide the names and addresses of third parties to which they have disclosed certain personal information (as defined under the Shine the Light law) during the preceding calendar year for their own direct marketing purposes, the categories of personal information disclosed, and, where the nature of a third party's business cannot reasonably be determined from its name, examples of the products or services it markets, if known to the company. You may send us requests for this information to [Email Address]. In your request, you must include the statement "Shine the Light Request," and provide your first and last name and mailing address and certify that you are a California resident. We reserve the right to require additional information to confirm your identity and California residency. Please note that we will not accept requests via telephone, mail, or facsimile, and we are not responsible for notices that are not labeled or sent properly, or that do not have complete information.
 
@@ -379,7 +379,7 @@ Under some State Privacy Laws, you may enable an authorized agent to make a requ
 
 **[Additional information for Rhode Island residents.** We have sold or may sell personally identifiable information to the following third parties: [Third Party Names].] [DRAFTING NOTE: Rhode Island requires a business that sells personally identifiable information to identify all third parties to which it has sold or may sell that information (R.I. Gen. Laws § 6-48.1-3). Keep this paragraph only if [Company Name] sells personal information, including through the advertising services described above. Delete this note when completing the template.]
 
-[**Additional information for Texas and Louisiana residents. **[NOTICE: We may sell your sensitive personal data.] [NOTICE: We may sell your biometric personal data.] [Optional description, e.g., the Texas Data Privacy and Security Act and the Louisiana Data Privacy Act may treat our use of services that help deliver interest-based ads to you, as described above, as a sale of sensitive data if those services receive sensitive data, such as your precise geolocation.]]
+[**Additional information for Texas and Louisiana residents.** [NOTICE: We may sell your sensitive personal data.] [NOTICE: We may sell your biometric personal data.] [Optional description, e.g., the Texas Data Privacy and Security Act and the Louisiana Data Privacy Act may treat our use of services that help deliver interest-based ads to you, as described above, as a sale of sensitive data if those services receive sensitive data, such as your precise geolocation.]]
 
 **Contact us.** If you have questions or concerns about our privacy policies or information practices, please contact us using the contact details set forth in the How to contact us section above.
 
@@ -387,7 +387,7 @@ Under some State Privacy Laws, you may enable an authorized agent to make a requ
 
 General
 
-**Where this Notice to European users applies. **The information provided in this "Notice to European users" section applies only to individuals in the United Kingdom and the European Economic Area (together, "Europe").
+**Where this Notice to European users applies.** The information provided in this "Notice to European users" section applies only to individuals in the United Kingdom and the European Economic Area (together, "Europe").
 
 **Personal information.** References to "personal information" in this Privacy Policy should be understood to include a reference to "personal data" (as defined in the GDPR) - i.e., information about individuals from which they are either directly identified or can be identified.
 
@@ -443,7 +443,7 @@ Other info
 
 **No sensitive personal information.** We ask that you not provide us with any sensitive personal information (e.g., information related to racial or ethnic origin, political opinions, religion or other beliefs, health, biometrics or genetic characteristics, criminal background or trade union membership) on or through the Service, or otherwise to us. If you nevertheless provide it, we may delete it.
 
-**[No automated decision-making or profiling. **As part of the Service, we do not engage in automated decision-making or profiling that produces legal or similarly significant effects.]
+**[No automated decision-making or profiling.** As part of the Service, we do not engage in automated decision-making or profiling that produces legal or similarly significant effects.]
 
 Your rights
 
@@ -463,7 +463,7 @@ Your rights
 
 **Your Right to Object.** Where we rely on Legitimate Interests, you can object to our processing of your personal information on grounds relating to your particular situation. You can also object at any time to our processing of your personal information for direct marketing purposes, including related profiling.
 
-**Exercising These Rights. **You may submit these requests by email to [Email Address] or our postal address provided above. We may request specific information from you to help us confirm your identity and process your request. Whether or not we are required to fulfill any request you make will depend on a number of factors (e.g., why and how we are processing your personal information). If we reject any request you may make (whether in whole or in part), we will let you know our grounds for doing so at the time, subject to any legal restrictions.
+**Exercising These Rights.** You may submit these requests by email to [Email Address] or our postal address provided above. We may request specific information from you to help us confirm your identity and process your request. Whether or not we are required to fulfill any request you make will depend on a number of factors (e.g., why and how we are processing your personal information). If we reject any request you may make (whether in whole or in part), we will let you know our grounds for doing so at the time, subject to any legal restrictions.
 
 **Your Right to Lodge a Complaint**. In addition to your rights outlined above, if you are not satisfied with our response to a request you make, or how we process your personal information, you can make a complaint to a data protection regulator: in the European Economic Area, to a supervisory authority, in particular the one in the country where you habitually reside or work or where the alleged infringement took place; in the UK, to the UK data protection regulator. If you consider that our processing of your personal information infringes the UK GDPR, you can also make a complaint to us, by email to [Email Address] or at our postal address provided above.
 
@@ -493,11 +493,11 @@ It is important to note that the U.S. is the subject of an 'adequacy decision' u
 
 Where we share your personal information with third parties who are based outside Europe, we ensure one of the following mechanisms is implemented:
 
-**Transfers to territories with an adequacy decision or UK approval. **We may transfer your personal information to countries or territories whose laws have been deemed to provide an adequate level of protection for personal information by the European Commission, or transfers to which are approved by regulations made by the UK Government (as and where applicable) (from time to time).
+**Transfers to territories with an adequacy decision or UK approval.** We may transfer your personal information to countries or territories whose laws have been deemed to provide an adequate level of protection for personal information by the European Commission, or transfers to which are approved by regulations made by the UK Government (as and where applicable) (from time to time).
 
 **Transfers to territories without an adequacy decision or UK approval.**
 
-We may transfer your personal information to countries or territories whose laws have **not* ***been deemed to provide such an adequate level of protection, or transfers to which are not so approved (e.g., the U.S., for recipients outside the EU-U.S. Data Privacy Framework or, for transfers from the UK, outside its UK Extension, see above).
+We may transfer your personal information to countries or territories whose laws have **not** been deemed to provide such an adequate level of protection, or transfers to which are not so approved (e.g., the U.S., for recipients outside the EU-U.S. Data Privacy Framework or, for transfers from the UK, outside its UK Extension, see above).
 
 However, in these cases:
 

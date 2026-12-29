@@ -124,72 +124,68 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 **Signature Block**
 
-- **[Customer Name]	** By: Name: Title: Date:
-- **[Company Name]	** By: Name: Title: Date:
+- **[Customer Name]**	 By: Name: Title: Date:
+- **[Company Name]**	 By: Name: Title: Date:
 
 ---
 
 ---
 
-**Annex 1
-
-**
+**Annex 1** 
 
 **Data Processing Details**
 
 **PROVIDER DETAILS**
 
-**Name: **[Company Name]
+**Name:** [Company Name]
 
-**Address: **[Address]
+**Address:** [Address]
 
-**Contact Details for Data Protection: **[Role] ‍[Email Address]** **
+**Contact Details for Data Protection:** [Role] [Email Address] 
 
-**Provider Activities: **[Brief Company Description]
-
-**‍**
+**Provider Activities:** [Brief Company Description]
 
 **CUSTOMER DETAILS**
 
-**Name: **The entity or other person who is a counterparty to the Agreement
+**Name:** The entity or other person who is a counterparty to the Agreement
 
-**Customer's address: **[Address]
+**Customer's address:** [Address]
 
-**Customer's Contact Details for Data Protection: **[Role] ‍[Email Address]** **
+**Customer's Contact Details for Data Protection:** [Role] [Email Address] 
 
-**Customer Activities: **Customer's activities relevant to this DPA are the use and receipt of the Services under and in accordance with, and for the purposes anticipated and permitted in, the Agreement as part of its ongoing business operations.
+**Customer Activities:** Customer's activities relevant to this DPA are the use and receipt of the Services under and in accordance with, and for the purposes anticipated and permitted in, the Agreement as part of its ongoing business operations.
 
-**Categories of Data Subjects: **Relevant Data Subjects include any Data Subjects whose Personal Data Customer causes Provider to Process in connection with the Services, including end-users and other users of Customer's products and services, and Customer's personnel (including employees and contractors) and other business contacts or representatives of Customer.
+**Categories of Data Subjects:** Relevant Data Subjects include any Data Subjects whose Personal Data Customer causes Provider to Process in connection with the Services, including end-users and other users of Customer's products and services, and Customer's personnel (including employees and contractors) and other business contacts or representatives of Customer.
 
-**Categories of Personal Data: **Relevant Personal Data includes any categories of Personal Data Customer causes Provider to Process as part of the provision of the Services, including:
+**Categories of Personal Data:** Relevant Personal Data includes any categories of Personal Data Customer causes Provider to Process as part of the provision of the Services, including:
 
-**Personal details - **for example any information that identifies the Data Subject, including name and contact information.
+**Personal details -** for example any information that identifies the Data Subject, including name and contact information.
 
-**Authentication details - **for example usernames, passwords or PIN codes used to access the Services, security questions and other access protocols.
+**Authentication details -** for example usernames, passwords or PIN codes used to access the Services, security questions and other access protocols.
 
-**Technological details - **for example internet protocol (IP) addresses, unique identifiers and numbers (including unique identifiers in tracking cookies or similar technology), pseudonymous identifiers, precise and imprecise location data, internet / application / program activity data, and device IDs and addresses.
+**Technological details -** for example internet protocol (IP) addresses, unique identifiers and numbers (including unique identifiers in tracking cookies or similar technology), pseudonymous identifiers, precise and imprecise location data, internet / application / program activity data, and device IDs and addresses.
 
 **Sensitive Categories of Data, and associated additional restrictions/safeguards:**
 
-**Categories of sensitive data: **None - as noted in Section 6(b) of the DPA, Customer agrees that Restricted Data must not be submitted to the Services without the Parties' prior written agreement.
+**Categories of sensitive data:** None - as noted in Section 6(b) of the DPA, Customer agrees that Restricted Data must not be submitted to the Services without the Parties' prior written agreement.
 
-**Additional safeguards for sensitive data: **N/A
+**Additional safeguards for sensitive data:** N/A
 
-**Frequency of transfer: **Ongoing - as initiated by Customer in and through its use, or use on its behalf, of the Services.
+**Frequency of transfer:** Ongoing - as initiated by Customer in and through its use, or use on its behalf, of the Services.
 
-**Nature of the Processing: **Processing operations required in order to provide the Services and perform Provider's obligations in accordance with the Agreement and this DPA.
+**Nature of the Processing:** Processing operations required in order to provide the Services and perform Provider's obligations in accordance with the Agreement and this DPA.
 
-**Purpose of the Processing: **As necessary to provide the Services as initiated by Customer in its use thereof, and to comply with Customer's documented instructions as permitted under and in accordance with the terms of this DPA and the Agreement.
+**Purpose of the Processing:** As necessary to provide the Services as initiated by Customer in its use thereof, and to comply with Customer's documented instructions as permitted under and in accordance with the terms of this DPA and the Agreement.
 
-**Duration of Processing / Retention Period: **For the period determined in accordance with the Agreement and this DPA, including Section 9 of the DPA.
+**Duration of Processing / Retention Period:** For the period determined in accordance with the Agreement and this DPA, including Section 9 of the DPA.
 
-**Transfers to (sub)processors: **Transfers to Subprocessors are as, and for the purposes, described from time to time in the [Subprocessor List (Annex 4) / Subprocessor Site].
+**Transfers to (sub)processors:** Transfers to Subprocessors are as, and for the purposes, described from time to time in the [Subprocessor List (Annex 4) / Subprocessor Site].
 
 ---
 
-**Annex 2
+**Annex 2**
 
-State Privacy Laws Annex**
+**State Privacy Laws Annex**
 
 For purposes of this Annex 2, the terms "business," "controller," "processor," "commercial purpose," "sell," "share," "service provider" and "contractor" shall have the respective meanings given thereto in the applicable State Privacy Laws, and "personal information" shall mean Personal Data to the extent it constitutes "personal information" or "personal data" (or a similar term) governed by the State Privacy Laws.
 
@@ -205,9 +201,9 @@ The Parties acknowledge that Provider's retention, use and disclosure of persona
 
 ---
 
-**Annex 3
+**Annex 3**
 
-Security Measures**
+**Security Measures**
 
 Organizational management and personnel with assigned responsibility for the development, implementation and maintenance of the Provider's information security program.
 
@@ -237,9 +233,9 @@ Business resiliency/continuity and disaster recovery procedures designed to main
 
 ---
 
-**Annex 4
+**Annex 4**
 
-List of Subprocessors**
+**List of Subprocessors**
 
 Customer approves Provider's engagement of the following Subprocessors to provide services under the Agreement:
 
