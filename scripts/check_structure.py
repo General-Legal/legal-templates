@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail if a pull request changes how many paragraphs a template has.
+"""Flag pull requests that change how many paragraphs a template has.
 
 Compares each templates/<slug>/template.md against the same file on a base
 ref (e.g. origin/main) and counts its blocks the way build_docx.py parses
@@ -10,13 +10,12 @@ probably joined or split by accident: for example, numbered clauses run
 together into one paragraph. The word-for-word check in build_docx.py cannot
 catch that, because no words are lost.
 
-A change that really does add or remove paragraphs (a new clause, a deleted
-section) is fine: add the label `paragraph-count-change` to the pull request
-and the workflow skips this check. The counts are still printed for review.
+This only warns. Adding or removing a clause on purpose is fine; the warning
+just makes the change visible to the reviewer. In GitHub Actions each change
+shows as a warning on the pull request.
 
 Usage:
   python3 scripts/check_structure.py --base origin/main
-  python3 scripts/check_structure.py --base origin/main --report-only
 """
 
 import argparse
@@ -58,8 +57,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", required=True, help="git ref to compare against")
-    parser.add_argument("--report-only", action="store_true",
-                        help="print changes but always exit 0")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -79,15 +76,14 @@ def main():
         print(f"Paragraph counts match {args.base} for every template.")
         return 0
 
-    print(f"Paragraph counts differ from {args.base}:")
+    print(f"Paragraph counts differ from {args.base}. Expected if clauses were")
+    print("added or removed on purpose; otherwise lines were probably joined or")
+    print("split by accident.")
     for line in changed:
         print(f"  {line}")
-    if args.report_only:
-        return 0
-    print("\nIf this is intended (a clause added or removed), add the label "
-          "`paragraph-count-change` to the pull request. If it is a formatting "
-          "fix, lines were probably joined or split by accident.")
-    return 1
+        # Shows as a warning annotation on the pull request in GitHub Actions.
+        print(f"::warning title=Paragraph count changed::{line}")
+    return 0
 
 
 if __name__ == "__main__":

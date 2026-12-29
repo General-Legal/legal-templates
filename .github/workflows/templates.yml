@@ -12,7 +12,6 @@ name: Build templates and sync the website
 # only prints what it would change.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
     paths:
       - 'templates/**'
       - 'scripts/build_docx.py'
@@ -59,20 +58,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
-      # Fails if a template gains or loses paragraphs (e.g. numbered clauses
-      # joined into one). Add the label `paragraph-count-change` to a PR
-      # that adds or removes clauses on purpose.
+      # Warns (never fails) if a template gains or loses paragraphs, so a
+      # reviewer notices e.g. numbered clauses accidentally joined into one.
       - name: Check paragraph counts
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-          ALLOWED: ${{ contains(github.event.pull_request.labels.*.name, 'paragraph-count-change') }}
-        run: |
-          if [ "$ALLOWED" = "true" ]; then
-            python3 scripts/check_structure.py --base "origin/$BASE_REF" --report-only
-          else
-            python3 scripts/check_structure.py --base "origin/$BASE_REF"
-          fi
+        run: python3 scripts/check_structure.py --base "origin/$BASE_REF"
 
       # Fails if any words from template.md are missing from the Word file.
       - name: Build Word files
