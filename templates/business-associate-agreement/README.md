@@ -1,4 +1,4 @@
-# Business Associate Agreement (BAA)
+# Business Associate Addendum (BAA)
 
 **Category:** Healthcare & Compliance
 **Format:** Microsoft Word (.DOCX)

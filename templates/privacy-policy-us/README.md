@@ -1,4 +1,4 @@
-# Privacy Policy (U.S. Only)
+# U.S. Privacy Policy
 
 **Category:** Privacy & Compliance
 **Format:** Microsoft Word (.DOCX)

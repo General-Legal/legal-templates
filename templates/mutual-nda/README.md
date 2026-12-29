@@ -1,4 +1,4 @@
-# Mutual Non-Disclosure Agreement (NDA)
+# Mutual Non-Disclosure Agreement (NDA) (Long Form)
 
 **Category:** Agreements
 **Format:** Microsoft Word (.DOCX)

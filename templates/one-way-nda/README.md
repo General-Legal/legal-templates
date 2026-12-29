@@ -1,4 +1,4 @@
-# One-Way Non-Disclosure Agreement (NDA)
+# One-Way Non-Disclosure Agreement (NDA) (Long Form)
 
 **Category:** Agreements
 **Format:** Microsoft Word (.DOCX)
