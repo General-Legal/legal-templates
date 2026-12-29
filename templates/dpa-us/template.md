@@ -131,9 +131,7 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 ---
 
-**Annex 1
-
-**
+**Annex 1 **
 
 **Data Processing Details**
 
@@ -143,11 +141,9 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 **Address: **[Address]
 
-**Contact Details for Data Protection: **[Role] ‍[Email Address]** **
+**Contact Details for Data Protection: **[Role] [Email Address]** **
 
 **Provider Activities: **[Brief Company Description]
-
-**‍**
 
 **CUSTOMER DETAILS**
 
@@ -155,7 +151,7 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 **Customer's address: **[Address]
 
-**Customer's Contact Details for Data Protection: **[Role] ‍[Email Address]** **
+**Customer's Contact Details for Data Protection: **[Role] [Email Address]** **
 
 **Customer Activities: **Customer's activities relevant to this DPA are the use and receipt of the Services under and in accordance with, and for the purposes anticipated and permitted in, the Agreement as part of its ongoing business operations.
 
@@ -187,9 +183,9 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 ---
 
-**Annex 2
+**Annex 2**
 
-State Privacy Laws Annex**
+**State Privacy Laws Annex**
 
 For purposes of this Annex 2, the terms "business," "controller," "processor," "commercial purpose," "sell," "share," "service provider" and "contractor" shall have the respective meanings given thereto in the applicable State Privacy Laws, and "personal information" shall mean Personal Data to the extent it constitutes "personal information" or "personal data" (or a similar term) governed by the State Privacy Laws.
 
@@ -205,9 +201,9 @@ The Parties acknowledge that Provider's retention, use and disclosure of persona
 
 ---
 
-**Annex 3
+**Annex 3**
 
-Security Measures**
+**Security Measures**
 
 Organizational management and personnel with assigned responsibility for the development, implementation and maintenance of the Provider's information security program.
 
@@ -237,9 +233,9 @@ Business resiliency/continuity and disaster recovery procedures designed to main
 
 ---
 
-**Annex 4
+**Annex 4**
 
-List of Subprocessors**
+**List of Subprocessors**
 
 Customer approves Provider's engagement of the following Subprocessors to provide services under the Agreement:
 

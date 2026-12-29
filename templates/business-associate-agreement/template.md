@@ -125,9 +125,7 @@ Notices. Each party will send notices under this BAA in writing to the other par
 
 ---
 
-**Appendix A
-
-**(Definitions)
+**Appendix A **(Definitions)
 
 # "Applicable Law" means any national, state, or local laws, rules, regulations, and regulatory guidance applicable to either party's performance under the Services Agreement.
 
