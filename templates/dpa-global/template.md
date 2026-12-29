@@ -175,8 +175,6 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 **Role: **Processor (or Subprocessor, as applicable)
 
-****
-
 **CUSTOMER / 'DATA EXPORTER' DETAILS**
 
 **Name: **The entity or other person who is a counterparty to the Agreement

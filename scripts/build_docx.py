@@ -85,6 +85,14 @@ def split_table_row(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+def starts_block(line):
+    """True if the line opens a structural block rather than continuing one."""
+    stripped = line.strip()
+    return bool(THEMATIC_RE.match(line) or HEADING_RE.match(stripped)
+                or stripped.startswith("|") or ORDERED_RE.match(line)
+                or BULLET_RE.match(line))
+
+
 def parse_blocks(md):
     """Turn markdown into a flat list of (kind, payload) blocks.
 
@@ -151,7 +159,11 @@ def parse_blocks(md):
         if has_stray_marker(stripped):
             merged, consumed = stripped, 0
             for lookahead in lines[i + 1:i + 3]:
-                if not lookahead.strip():
+                # Never pull in a line that starts a block of its own: a
+                # numbered clause, bullet, heading, table row or rule is
+                # never the tail of a split span, and joining one would
+                # run separate clauses into a single paragraph.
+                if not lookahead.strip() or starts_block(lookahead):
                     break
                 merged = f"{merged.rstrip()} {lookahead.strip()}"
                 consumed += 1

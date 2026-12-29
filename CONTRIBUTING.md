@@ -71,7 +71,8 @@ After a template is imported, edit its `template.md`, not the `.docx`: the Word 
 2. Keep each pull request focused on one template or one concern. Unrelated changes belong in separate pull requests.
 3. Write a clear description: what changed, which template, and — for legal changes — why the new language is correct and which statute, regulation, or case prompted it.
 4. Do not commit generated `.docx` output or local editor files.
-5. A maintainer will review. Substantive legal edits also go through attorney review, which may take a few days.
+5. A check fails if a template gains or loses paragraphs, numbered clauses or headings, so formatting fixes can't accidentally join or split clauses. If your change adds or removes clauses on purpose, ask a maintainer to add the label `paragraph-count-change`.
+6. A maintainer will review. Substantive legal edits also go through attorney review, which may take a few days.
 
 ## Reporting Issues
 

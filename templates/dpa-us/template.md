@@ -145,8 +145,6 @@ By signing below, the parties' duly authorized representatives agree to be legal
 
 **Provider Activities: **[Brief Company Description]
 
-****
-
 **CUSTOMER DETAILS**
 
 **Name: **The entity or other person who is a counterparty to the Agreement

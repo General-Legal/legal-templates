@@ -12,9 +12,11 @@ name: Build templates and sync the website
 # only prints what it would change.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
     paths:
       - 'templates/**'
       - 'scripts/build_docx.py'
+      - 'scripts/check_structure.py'
       - 'scripts/convert_docx.py'
       - 'scripts/sync_sanity.py'
       - 'scripts/sanity_targets.json'
@@ -25,6 +27,7 @@ on:
     paths:
       - 'templates/**'
       - 'scripts/build_docx.py'
+      - 'scripts/check_structure.py'
       - 'scripts/convert_docx.py'
       - 'scripts/sync_sanity.py'
       - 'scripts/sanity_targets.json'
@@ -44,6 +47,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Fails if a template gains or loses paragraphs (e.g. numbered clauses
+      # joined into one). Add the label `paragraph-count-change` to a PR
+      # that adds or removes clauses on purpose.
+      - name: Check paragraph counts
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          ALLOWED: ${{ contains(github.event.pull_request.labels.*.name, 'paragraph-count-change') }}
+        run: |
+          if [ "$ALLOWED" = "true" ]; then
+            python3 scripts/check_structure.py --base "origin/$BASE_REF" --report-only
+          else
+            python3 scripts/check_structure.py --base "origin/$BASE_REF"
+          fi
 
       - uses: actions/setup-python@v5
         with:
