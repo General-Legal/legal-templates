@@ -50,6 +50,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
       # Fails if a template gains or loses paragraphs (e.g. numbered clauses
       # joined into one). Add the label `paragraph-count-change` to a PR
       # that adds or removes clauses on purpose.
@@ -64,15 +73,6 @@ jobs:
           else
             python3 scripts/check_structure.py --base "origin/$BASE_REF"
           fi
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: scripts/requirements.txt
-
-      - name: Install dependencies
-        run: pip install -r scripts/requirements.txt
 
       # Fails if any words from template.md are missing from the Word file.
       - name: Build Word files
