@@ -12,7 +12,7 @@ Template last updated: December 2026
 
 **NON-DISCLOSURE AGREEMENT**
 
-**This Non-Disclosure Agreement **(the "***Agreement***") is between [Company Name] (the "Company") and the recipient identified on the signature page (the "***Recipient***"), effective as of the last date signed below (the "***Effective **Date***")**. **Each of the Company and Recipient may be referred to herein as a "***Party***" and, together, the "***Parties***"**. **The Company may disclose certain confidential information to the Recipient solely to [enable Recipient to evaluate or pursue a business relationship with the Company] (the "***Permitted Use***").
+**This Non-Disclosure Agreement** (the "***Agreement***") is between [Company Name] (the "Company") and the recipient identified on the signature page (the "***Recipient***"), effective as of the last date signed below (the "***Effective Date***"). Each of the Company and Recipient may be referred to herein as a "***Party***" and, together, the "***Parties***". The Company may disclose certain confidential information to the Recipient solely to [enable Recipient to evaluate or pursue a business relationship with the Company] (the "***Permitted Use***").
 
 1. **Definitions.**
     1. "***Affiliate***" means, with respect to a Party, any business entity that controls, is controlled by, or is under common control with that Party.
