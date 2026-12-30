@@ -2,7 +2,7 @@
 
 Attorney-drafted legal templates for startups and technology companies, released by [General Legal, Inc.](https://general.legal) under [CC0 1.0](LICENSE). Free for anyone to use, modify, and distribute for any purpose, without attribution.
 
-These templates are provided in LLM-optimized markdown, which is the source of truth, and as Word files built from it. Text in [square brackets] marks fields to fill in or optional wording to keep or delete. Bracketed drafting notes explain choices to make and should be deleted when the template is completed.
+Each template is an attorney-approved Word file, which is what general.legal/library serves, with a markdown copy for reading and reviewing on GitHub. Text in [square brackets] marks fields to fill in or optional wording to keep or delete. Bracketed drafting notes explain choices to make and should be deleted when the template is completed.
 
 ## Attribution
 
@@ -48,27 +48,28 @@ legal-templates/
     privacy-policy-gdpr/
     privacy-policy-us/
     terms-of-use/
-  docx-originals/             # The .docx files each template was first imported from
+  docx-originals/             # The approved Word files (what the website serves)
   scripts/
-    build_docx.py             # Builds a Word file from each template.md
-    sync_sanity.py            # Uploads the built Word files to general.legal/library (Sanity)
+    convert_docx.py           # Turns a Word file into its template.md
+    word_numbering.py         # Works out the clause numbers Word shows
+    check_conversion.py       # Fails if a template.md doesn't match its Word file
+    sync_sanity.py            # Uploads the Word files to general.legal/library (Sanity)
     sanity_targets.json       # Which website entry each template feeds
-    convert_docx.py           # Imports a new .docx as markdown
-    check_conversion.py       # Fails if an import dropped any text or link
   .github/workflows/
-    templates.yml             # Builds the Word files on every PR; syncs the website on merge
+    templates.yml             # Checks every PR; syncs the website on merge
   LICENSE                     # CC0 1.0 Universal
 ```
 
 ## How changes reach the website
 
-The markdown in `templates/<slug>/template.md` is the source of truth for both this repository and the downloads at [general.legal/library](https://general.legal/library).
+The approved Word file in `docx-originals/` is the source of truth for the downloads at [general.legal/library](https://general.legal/library). `templates/<slug>/template.md` is a copy of it for reading, commenting and suggesting changes on GitHub.
 
-1. Edit `template.md` in a pull request.
-2. The **Build templates and sync the website** workflow builds the Word files and attaches them to the run, so reviewers can download the Word version of the change.
-3. When the pull request merges, the same workflow builds them again and uploads any that changed to the website's Template Library. Page copy (titles, descriptions) is edited in the Sanity Studio, not here.
+1. Suggest a change in an issue or a pull request against `template.md`.
+2. Once a change is agreed, it is made in the Word file (by an attorney for anything legal), and `template.md` is updated to match: `python3 scripts/convert_docx.py <slug>`.
+3. Both go in one pull request. The **Check templates and sync the website** workflow fails if `template.md` doesn't match the Word file (wording, links or clause numbers).
+4. When the pull request merges, the workflow uploads the Word file to the website's Template Library if it changed. Page copy (titles, descriptions) is edited in the Sanity Studio, not here.
 
-To build locally: `pip install -r scripts/requirements.txt && python3 scripts/build_docx.py`. To preview the website sync without changing anything: `python3 scripts/sync_sanity.py`.
+To check locally: `pip install -r scripts/requirements.txt && python3 scripts/check_conversion.py`. To preview the website sync without changing anything: `python3 scripts/sync_sanity.py`.
 
 ## Star History
 
