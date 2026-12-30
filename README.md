@@ -53,6 +53,8 @@ legal-templates/
     convert_docx.py           # Turns a Word file into its template.md
     word_numbering.py         # Works out the clause numbers Word shows
     check_conversion.py       # Fails if a template.md doesn't match its Word file
+    apply_markdown.py         # Makes a redline of a suggestion made in template.md
+    use_word_file.py          # Puts a reviewed Word file in place, with its template.md
     sync_sanity.py            # Uploads the Word files to general.legal/library (Sanity)
     sanity_targets.json       # Which website entry each template feeds
   .github/workflows/
@@ -64,12 +66,19 @@ legal-templates/
 
 The approved Word file in `docx-originals/` is the source of truth for the downloads at [general.legal/library](https://general.legal/library). `templates/<slug>/template.md` is a copy of it for reading, commenting and suggesting changes on GitHub.
 
-1. Suggest a change in an issue or a pull request against `template.md`.
-2. Once a change is agreed, it is made in the Word file (by an attorney for anything legal), and `template.md` is updated to match: `python3 scripts/convert_docx.py <slug>`.
-3. Both go in one pull request. The **Check templates and sync the website** workflow fails if `template.md` doesn't match the Word file (wording, links or clause numbers).
-4. When the pull request merges, the workflow uploads the Word file to the website's Template Library if it changed. Page copy (titles, descriptions) is edited in the Sanity Studio, not here.
+There are two ways to change a template.
 
-To check locally: `pip install -r scripts/requirements.txt && python3 scripts/check_conversion.py`. To preview the website sync without changing anything: `python3 scripts/sync_sanity.py`.
+**Suggest it in the markdown** (anyone can). Edit `template.md` in a pull request, as you would any text on GitHub.
+1. The **Check templates and sync the website** workflow attaches a redline to the run: the approved Word file with the suggested edits as tracked changes (`scripts/apply_markdown.py`). New text takes the formatting around it and Word numbers any new clause. A change it can't show safely, such as a new table row or link, is reported: that one is made in Word.
+2. The pull request is held (the **Attorney-approved Word file** check fails) until a reviewer accepts or rejects each change in the redline, in Word.
+3. The reviewed file is added to the pull request with `python3 scripts/use_word_file.py <slug> <reviewed file>.docx`, which refuses a file with tracked changes or comments left and regenerates `template.md` from it, so the markdown shows exactly what was approved.
+4. When the pull request merges, the Word file goes to the website. The contributor's commits stay in the pull request, so they are credited as a contributor even when part of a suggestion is changed or not accepted.
+
+**Make it in Word.** Edit the Word file (attorneys usually do), regenerate the markdown with `python3 scripts/convert_docx.py <slug>`, and put both in one pull request. On merge, the Word file goes to the website.
+
+Either way, the workflow fails if `template.md` and the Word file don't match (wording, links, clause numbers) or if tracked changes are left in the Word file, so only approved text reaches the website. Numbers are always Word's. Page copy (titles, descriptions) is edited in the Sanity Studio, not here.
+
+To check locally: `pip install -r scripts/requirements.txt && python3 scripts/check_conversion.py`. To make a redline of a markdown edit yourself: `python3 scripts/apply_markdown.py <slug> --check --redline-dir build/redlines`. To preview the website sync without changing anything: `python3 scripts/sync_sanity.py`.
 
 ## Star History
 

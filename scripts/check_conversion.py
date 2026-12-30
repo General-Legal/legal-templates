@@ -84,7 +84,8 @@ def check(stem, root, src=None, md=None):
     lost_links = [u for u in dl if u not in ml]
     glued = glued_paragraphs(Path(md).read_text(encoding="utf-8"))
     notes = footnotes_with_text(src)
-    ok = not missing and not extra and not lost_links and not glued and not notes
+    pending = unresolved_review(src)
+    ok = not missing and not extra and not lost_links and not glued and not notes and not pending
     print(f"{'OK  ' if ok else 'FAIL'} {stem}: {len(dw)} words, {len(dl)} links in .docx")
     for m in missing[:10]:
         print(f"       missing text: {m[:120]}")
@@ -96,7 +97,24 @@ def check(stem, root, src=None, md=None):
         print(f"       paragraph GitHub would show inside the bullet or table above it: {g[:100]}")
     for n in notes:
         print(f"       footnote the markdown can't carry (move its text into the document): {n[:100]}")
+    for p_ in pending:
+        print(f"       {p_}: accept or reject them in Word, then save")
     return ok
+
+
+def unresolved_review(src):
+    """Tracked changes or comments still in the Word file. The website must
+    only ever serve a clean, approved document."""
+    out = []
+    with zipfile.ZipFile(src) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+        changes = len(re.findall(r"<w:(?:ins|del|moveFrom|moveTo|rPrChange|pPrChange|sectPrChange|tblPrChange|trPrChange|tcPrChange|numberingChange)\b", xml))
+        if changes:
+            out.append(f"{changes} tracked change(s) not yet accepted or rejected")
+        comments = len(re.findall(r"<w:commentReference\b", xml))
+        if comments:
+            out.append(f"{comments} comment(s) left in the document")
+    return out
 
 
 def glued_paragraphs(md):

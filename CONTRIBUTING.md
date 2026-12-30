@@ -64,7 +64,7 @@ Follow the structure used by the existing templates: title, the `**Category:** /
 6. Add a row to the template table in the root `README.md`, keeping it alphabetical.
 7. To publish it on general.legal/library, create its entry in the Sanity Studio, then add it to `scripts/sanity_targets.json`. After that, changes to the Word file reach the website automatically on merge.
 
-After a template is imported, the Word file stays the source of truth: change the `.docx` (attorneys review it there), then run `convert_docx.py` to update `template.md`, and put both in the same pull request. The check fails if they don't match.
+After a template is imported, the Word file stays the source of truth. To change it, either edit `template.md` in a pull request (the workflow attaches a redline for review; once it is accepted or rejected in Word, `use_word_file.py` adds the reviewed file and regenerates `template.md`), or change the `.docx` (attorneys review it there), run `convert_docx.py` to update `template.md`, and put both in the same pull request. The check fails if they don't match or if tracked changes are left in the Word file.
 
 ## Pull Requests
 
