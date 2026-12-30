@@ -55,10 +55,11 @@ Follow the structure used by the existing templates: title, the `**Category:** /
 3. Generate the markdown:
    ```bash
    pip install -r scripts/requirements.txt
-   python3 scripts/convert_docx.py
-   python3 scripts/check_conversion.py
+   python3 scripts/convert_docx.py <slug>
+   python3 scripts/check_conversion.py <slug>
    ```
-4. Review the generated `template.md` by hand — conversion is not perfect. Check numbering, tables, and that every customizable field is in square brackets. Then run `python3 scripts/check_conversion.py` to confirm no text or links were dropped.
+   The converter writes each clause with the number Word shows for it ("4.", "4.2", "(a)", "ii."), and the check fails if any text, link or number is missing.
+4. Review the generated `template.md` on GitHub: tables, headings, and that every customizable field is in square brackets.
 5. Write `templates/<slug>/README.md` following the style guide above.
 6. Add a row to the template table in the root `README.md`, keeping it alphabetical.
 7. To publish it on general.legal/library, create its entry in the Sanity Studio, then add it to `scripts/sanity_targets.json`. After that, edits to `template.md` reach the website automatically on merge.

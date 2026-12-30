@@ -15,16 +15,24 @@ Design principles:
 - No programmatic templating syntax. The output is a readable legal
   document, not code.
 - Preserve document structure: headings, numbered lists, tables,
-  and paragraphs.
+  and paragraphs. Every clause keeps the number Word shows for it
+  ("4.", "4.2", "(a)", "ii."), worked out from the document's own list
+  definitions by word_numbering.py, so cross-references still make sense.
 - Normalize non-ASCII whitespace and smart punctuation to ASCII
   equivalents for maximum compatibility.
 - Signature-block tables are simplified into plain text.
 """
 
+import argparse
 import re
+import sys
+import zipfile
 from pathlib import Path
 from docx import Document
 from docx.enum.text import WD_COLOR_INDEX
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from word_numbering import Numbering  # noqa: E402
 
 # Word XML namespace prefix
 WML = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -55,24 +63,113 @@ def is_highlighted(run):
     return hl is not None and hl != WD_COLOR_INDEX.AUTO
 
 
-def run_to_text(run):
-    """Convert a single run to markdown text.
+def _style_flag(style, attr):
+    """True/False/None for bold, italic or all_caps set on a style or a style it is based on."""
+    guard = 0
+    while style is not None and guard < 20:
+        v = getattr(style.font, attr, None)
+        if v is not None:
+            return v
+        style = style.base_style
+        guard += 1
+    return None
 
-    Highlighted runs become <mark>...</mark>. Bold and italic are
-    converted to standard markdown emphasis markers.
-    """
-    text = run.text
+
+def _run_flag(run, attr, xml_tags=()):
+    """The formatting Word shows for a run: its own setting, else its paragraph style's."""
+    v = getattr(run.font, attr, None) if attr != "bold" and attr != "italic" else getattr(run, attr)
+    rpr = run._r.rPr
+    for tag in xml_tags:
+        el = rpr.find(f"{WML}{tag}") if rpr is not None else None
+        if el is not None:
+            return el.get(f"{WML}val") not in ("0", "false")
+    if v is not None:
+        return v
+    para_style = getattr(run._parent, "style", None)
+    return bool(_style_flag(para_style, attr))
+
+
+# run_to_text marks each run's text with its formatting using private-use
+# characters; render_inline() later merges neighbouring runs that look the
+# same and writes one pair of markers around each stretch. Writing markers
+# run by run produced output GitHub cannot read, such as **"*****Control***".
+_OPEN, _SEP, _CLOSE = "\ue001", "\ue002", "\ue003"
+_TOKEN = re.compile(f"{_OPEN}([bim]*){_SEP}(.*?){_CLOSE}", re.S)
+
+
+def run_to_text(run):
+    """A run's text, tagged with the formatting Word shows for it."""
+    # Zero-width characters carry no text; drop them here.
+    text = re.sub("[\u200b\u200c\u200d\ufeff]", "", run.text)
     if not text:
         return ""
-    if is_highlighted(run):
-        return f"<mark>{text}</mark>"
-    if run.bold and run.italic:
-        return f"***{text}***"
-    if run.bold:
-        return f"**{text}**"
-    if run.italic:
-        return f"*{text}*"
-    return text
+    # Text Word shows in capitals through formatting (all caps or small caps,
+    # used for disclaimers and titles) is written in capitals, since markdown
+    # has no such formatting.
+    if _run_flag(run, "all_caps", ("caps", "smallCaps")):
+        text = text.upper()
+    flags = ("m" if is_highlighted(run) else "") + ("b" if _run_flag(run, "bold") else "") + ("i" if _run_flag(run, "italic") else "")
+    return f"{_OPEN}{flags}{_SEP}{text}{_CLOSE}" if flags else text
+
+
+def render_inline(text):
+    """Turn tagged runs into markdown emphasis.
+
+    Neighbouring runs with the same formatting are merged; spaces between two
+    runs that share a format join them; markers always touch the words they
+    wrap (GitHub shows "**Fees. **" with its asterisks); italic nests inside
+    bold.
+    """
+    segs = []  # [flags, text]
+    pos = 0
+    for m in _TOKEN.finditer(text):
+        if m.start() > pos:
+            segs.append(["", text[pos:m.start()]])
+        segs.append([m.group(1), m.group(2)])
+        pos = m.end()
+    if pos < len(text):
+        segs.append(["", text[pos:]])
+    # Whitespace-only pieces take the format of their neighbours when both agree.
+    for k, seg in enumerate(segs):
+        if not seg[1].strip(" \t\u00a0") and 0 < k < len(segs) - 1 and segs[k - 1][0] == segs[k + 1][0]:
+            seg[0] = segs[k - 1][0]
+    merged = []
+    for f, t in segs:
+        if merged and merged[-1][0] == f:
+            merged[-1][1] += t
+        else:
+            merged.append([f, t])
+    # Open and close markers only where the formatting changes; bold is the
+    # outer marker, italic the inner one; whitespace stays outside markers.
+    out, open_ = [], ""      # open_: markers currently open, outermost first
+    pending = ""             # whitespace waiting to be written
+
+    def markers_for(f):
+        return ("**" if "b" in f else "") + ("*" if "i" in f else "")
+
+    for f, t in merged:
+        core = t.strip(" \t\u00a0")
+        lead = t[: len(t) - len(t.lstrip(" \t\u00a0"))]
+        trail = t[len(t.rstrip(" \t\u00a0")):] if core else ""
+        if not core:
+            pending += t
+            continue
+        want = markers_for(f)
+        if want != open_:
+            # Keep the longest shared outer marker open, close the rest.
+            keep = open_ if want.startswith(open_) else ("**" if open_.startswith("**") and want.startswith("**") else "")
+            out.append(open_[len(keep):][::-1])
+            out.append(pending + lead)
+            out.append(want[len(keep):])
+            open_ = want
+        else:
+            out.append(pending + lead)
+        pending = ""
+        out.append(f"<mark>{core}</mark>" if "m" in f else core)
+        pending = trail
+    out.append(open_[::-1])
+    out.append(pending)
+    return "".join(out)
 
 
 # Containers whose runs belong to the paragraph's visible text. python-docx's
@@ -117,7 +214,7 @@ def _inline_parts(elem, para):
                 elif kind == "separate" and field is not None:
                     field["phase"] = "result"
                 elif kind == "end" and field is not None:
-                    text = "".join(field["result"])
+                    text = render_inline("".join(field["result"]))
                     m = re.match(r'\s*HYPERLINK\s+"([^"]+)"', field["instr"])
                     yield _link(text, m.group(1)) if m and not field["instr"].strip().startswith("HYPERLINK \\l") else text
                     field = None
@@ -139,7 +236,8 @@ def _inline_parts(elem, para):
             if rid and rid in para.part.rels:
                 rel = para.part.rels[rid]
                 url = rel.target_ref if rel.is_external else None
-            yield _link(inner, url)
+            # An internal link stays plain text, formatted with its neighbours.
+            yield _link(render_inline(inner), url) if url else inner
         elif tag in _PASS_THROUGH:
             yield from _inline_parts(child, para)
     # A field that spans paragraphs (a table of contents) has no end here:
@@ -148,47 +246,44 @@ def _inline_parts(elem, para):
         yield "".join(field["result"])
 
 
+# Word's label for each paragraph, filled in by convert() before anything is
+# written: {<w:p> element: (label, level, is_bullet)}.
+LABELS = {}
+
+
+def para_label(para):
+    return LABELS.get(para._element, ("", None, False))
+
+
 def para_to_text(para):
     """Assemble a paragraph's visible text into a single markdown string.
 
     Adjacent <mark> tags and bold markers are merged so the output
     doesn't contain empty or redundant formatting spans.
     """
-    text = "".join(_inline_parts(para._element, para))
-    # Merge adjacent marks: </mark><mark> -> empty
-    text = re.sub(r"</mark>(\s*)<mark>", r"\1", text)
-    # Merge adjacent bold: **** -> empty
-    text = re.sub(r"\*\*\*\*", "", text)
+    text = render_inline("".join(_inline_parts(para._element, para)))
+    text = text.replace("\u200d", "")  # zero-width joiners Word leaves before typed labels
+    # A line break inside a paragraph (Shift+Enter in Word) becomes "<br>":
+    # a raw newline would end a markdown table row or a heading.
+    text = re.sub(r"[ \t]*\n[ \t]*", "<br>", text.strip("\n"))
+    text = re.sub(r"^(?:<br>|\s)+|(?:<br>|\s)+$", "", text)
     return text.strip()
 
 
-def get_list_level(para):
-    """Determine the list nesting level of a paragraph.
+def bullet_depth(para):
+    """0 for a top-level bullet, 1 for a bullet beneath it, and so on.
 
-    Returns (level, True) for list items, or None for non-list
-    paragraphs. The level is 0-based (0 = top level).
+    Word's list level counts every level of the list definition, and some
+    bullet lists start below level 0, so depth is counted from the shallowest
+    level that list uses in the document.
     """
-    style = para.style.name
-    if style == "Tabbed_L1":
-        return 0, True
-    if style == "Tabbed_L2":
-        return 1, True
+    _, level, _ = para_label(para)
+    lst = LIST_OF.get(para._element)
+    return max(0, (level or 0) - BULLET_BASE.get(lst, 0))
 
-    if style != "List Paragraph":
-        return None
 
-    numPr = para._element.find(f".//{WML}numPr")
-    if numPr is None:
-        return None
-
-    level = 0
-    ilvl_elem = numPr.find(f"{WML}ilvl")
-    if ilvl_elem is not None:
-        val = ilvl_elem.get(f"{WML}val")
-        if val is not None:
-            level = int(val)
-
-    return level, True
+BULLET_BASE = {}   # list definition -> shallowest bullet level used
+LIST_OF = {}       # <w:p> -> its list definition
 
 
 def table_to_markdown(table):
@@ -217,8 +312,19 @@ def table_to_markdown(table):
         cells = []
         for tc in own(tr, "tc"):
             cell = _Cell(tc, table)
-            cell_text = " ".join(t for t in (para_to_text(p) for p in cell.paragraphs) if t)
-            cells.append(cell_text)
+            lines = []
+            for p in cell.paragraphs:
+                t = para_to_text(p)
+                if not t:
+                    continue
+                label, _, is_bullet = para_label(p)
+                if is_bullet:
+                    t = f"\u2022 {t}"
+                elif label:
+                    t = f"{label} {t}"
+                lines.append(t)
+            # GitHub shows "<br>" as a line break inside a table cell.
+            cells.append("<br>".join(lines))
         rows.append(cells)
 
     # Drop rows whose cells are all empty (decorative/layout rows in docx).
@@ -230,7 +336,7 @@ def table_to_markdown(table):
     all_text = " ".join(" ".join(r) for r in rows).lower()
     sig_labels = ["by:", "name:", "printed name:", "title:", "signature"]
     party_labels = ["company", "recipient", "signatory", "customer"]
-    if any(s in all_text for s in sig_labels) and any(p in all_text for p in party_labels):
+    if any(s in all_text for s in sig_labels) and any(p in all_text for p in party_labels) and len(rows) > 4:
         return signature_block(rows)
 
     # Regular markdown table
@@ -260,19 +366,16 @@ def signature_block(rows):
             if text:
                 seen.append(text)
 
-    lines = ["", "---", "**Signature Block**", ""]
+    lines = [""]
     for cell in seen:
         upper = cell.upper().replace(":", "").strip()
         if upper in ("COMPANY", "CUSTOMER", "RECIPIENT", "OTHER SIGNATORY"):
             lines.append(f"**{cell.strip().rstrip(':')}**")
             continue
-        if ":" in cell and len(cell) < 100:
-            lines.append(f"- {cell.strip()}")
-            continue
-        clean = cell.replace("_", "").strip()
-        if clean:
-            lines.append(f"- {clean}")
-    lines.extend(["", "---", ""])
+        for part in cell.split("<br>"):
+            clean = part.strip() if ":" in part else part.replace("_", "").strip()
+            if clean:
+                lines.extend([clean, ""])
     return "\n".join(lines)
 
 
@@ -286,7 +389,6 @@ def normalize_text(text):
     text = text.replace("\u2019", "'")    # right single quote
     text = text.replace("\u201c", '"')    # left double quote
     text = text.replace("\u201d", '"')    # right double quote
-    text = text.replace("\u2013", "-")    # en dash
     text = text.replace("\u2014", "--")   # em dash
     return text
 
@@ -300,7 +402,20 @@ def convert(docx_path):
     doc = Document(docx_path)
     lines = []
     prev_blank = False
-    counters = {}
+
+    # Work out every paragraph's label in document order (body and table
+    # cells alike), the way Word counts them.
+    LABELS.clear()
+    with zipfile.ZipFile(docx_path) as z:
+        numbering = Numbering(z)
+    BULLET_BASE.clear()
+    LIST_OF.clear()
+    for p in doc.element.body.iter(f"{WML}p"):
+        LABELS[p] = label = numbering.label(p)
+        resolved = numbering.list_of(p)
+        if label[2] and resolved is not None:
+            LIST_OF[p] = resolved
+            BULLET_BASE[resolved] = min(BULLET_BASE.get(resolved, 99), label[1] or 0)
 
     def body_blocks(parent):
         for el in parent.iterchildren():
@@ -342,45 +457,60 @@ def convert(docx_path):
                 prev_blank = True
             continue
         if not text:
+            # An empty paragraph separates what comes before and after it. The
+            # blank line must actually be written: without it, a paragraph that
+            # follows a bullet is shown on GitHub as part of that bullet.
             if not prev_blank:
+                lines.append("")
                 prev_blank = True
             continue
 
         style = para.style.name
 
-        # Headings
+        # Headings. Some templates put whole clauses in a heading style (a
+        # numbered clause whose first words act as its title): those read as
+        # body text, so only a short line is treated as a heading.
+        plain = re.sub(r"[*_]|<[^>]+>", "", text)
+        if style.startswith("Heading") and (len(plain) > 90 or re.search(r"[.:]\s+\S.{25,}", plain)
+                                             or para_label(para)[0]):
+            style = "Normal"
         if style.startswith("Heading"):
             try:
                 level = int(style.split()[-1])
             except ValueError:
                 level = 1
+            label, _, _ = para_label(para)
             lines.append("")
-            lines.append(f"{'#' * level} {text}")
+            # A heading is bold already: drop emphasis markers around it.
+            text = re.sub(r"^(\*{1,3})(.*?)\1$", r"\2", text.strip())
+            lines.append(f"{'#' * level} {label + ' ' if label else ''}{text}")
             lines.append("")
             prev_blank = True
-            counters = {}
             continue
 
-        # List items
-        list_info = get_list_level(para)
-        if list_info is not None:
-            level, _ = list_info
-            indent = "    " * level
-            key = level
-            counters[key] = counters.get(key, 0) + 1
-            for k in list(counters):
-                if k > level:
-                    del counters[k]
-            lines.append(f"{indent}{counters[key]}. {text}")
+        label, _, is_bullet = para_label(para)
+
+        # Bullets: a markdown list, indented two spaces per level.
+        if is_bullet:
+            if lines and not lines[-1].lstrip().startswith("- ") and not prev_blank:
+                lines.append("")
+            lines.append(f"{'  ' * bullet_depth(para)}- {text}")
             prev_blank = False
             continue
 
-        # Normal paragraph
+        # A number typed into the text and caught inside the bold of its title
+        # ("**1. Arbitration.**") goes in front, like a Word number.
+        typed = re.match(r"^(\*{1,3})(\(?\d{1,3}(?:\.\d{1,3})*\.?|\([a-z]{1,4}\))\s+(?=\S)", text)
+        if typed and not label:
+            text = f"{typed.group(2)} {typed.group(1)}{text[typed.end():]}"
+
+        # Numbered clauses: a paragraph that starts with Word's label, as
+        # plain text, so "4.2" and "(a)" read exactly as in the Word file.
         if not prev_blank and lines:
             lines.append("")
-        lines.append(text)
-        prev_blank = False
-        counters = {}
+        lines.append(f"{label} {text}" if label else text)
+        lines.append("")
+        prev_blank = True
 
     result = "\n".join(lines).strip()
     result = re.sub(r"\n{3,}", "\n\n", result)
@@ -389,6 +519,11 @@ def convert(docx_path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Convert the Word templates in docx-originals/ to markdown.")
+    parser.add_argument("templates", nargs="*", help="template folder names (e.g. mutual-nda); default: all")
+    parser.add_argument("--out", help="write here instead of templates/<slug>/template.md (for comparing)")
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parent.parent
     originals = root / "docx-originals"
 
@@ -404,12 +539,14 @@ def main():
         if not slug:
             print(f"Skipping (no mapping): {f.name}")
             continue
+        if args.templates and slug not in args.templates:
+            continue
         print(f"Converting: {f.name}")
         md = convert(f)
-        dest = root / "templates" / slug / "template.md"
+        dest = Path(args.out) / f"{slug}.md" if args.out else root / "templates" / slug / "template.md"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(md + "\n", encoding="utf-8")
-        print(f"  -> {dest.relative_to(root)} ({len(md):,} chars)")
+        print(f"  -> {dest} ({len(md):,} chars)")
         converted += 1
 
     print(f"\nConverted {converted} templates.")
