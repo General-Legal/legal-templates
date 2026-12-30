@@ -1,11 +1,20 @@
-name: Build templates and sync the website
+name: Check templates and sync the website
 
-# The markdown in templates/ is the source of truth. This workflow:
-#   - on every pull request that touches a template: builds the Word files
-#     and uploads them as an artifact, so a reviewer can download the Word
-#     version of a change before merging it;
-#   - on every merge to main: builds them again and syncs them to the
-#     website's Template Library in Sanity (scripts/sync_sanity.py).
+# The approved Word files in docx-originals/ are the source of truth: they
+# are what the website serves. templates/<slug>/template.md is a readable
+# copy for review on GitHub, and the place people suggest changes. This
+# workflow:
+#   - on every pull request that touches a template: if template.md was
+#     edited (a suggestion), attaches a redline of the Word file with the
+#     edits as tracked changes (scripts/apply_markdown.py) and holds the pull
+#     request until the attorney-reviewed Word file is added
+#     (scripts/use_word_file.py); checks that every template.md matches its
+#     Word file (wording, links, clause numbers) and that no tracked changes
+#     are left; and shows what the website sync would change;
+#   - on every merge to main: runs the same check, then uploads any changed
+#     Word file to the website's Template Library in Sanity
+#     (scripts/sync_sanity.py). Nothing is built from the markdown, and
+#     nothing reaches the website that isn't in an approved Word file.
 #
 # The sync needs a repository secret SANITY_WRITE_TOKEN (an Editor token
 # from sanity.io/manage for project xv4zxkne). Without it the sync step
@@ -13,10 +22,13 @@ name: Build templates and sync the website
 on:
   pull_request:
     paths:
+      - 'docx-originals/**'
       - 'templates/**'
-      - 'scripts/build_docx.py'
-      - 'scripts/check_structure.py'
+      - 'scripts/apply_markdown.py'
+      - 'scripts/use_word_file.py'
+      - 'scripts/check_conversion.py'
       - 'scripts/convert_docx.py'
+      - 'scripts/word_numbering.py'
       - 'scripts/sync_sanity.py'
       - 'scripts/sanity_targets.json'
       - 'scripts/requirements.txt'
@@ -24,10 +36,13 @@ on:
   push:
     branches: [main]
     paths:
+      - 'docx-originals/**'
       - 'templates/**'
-      - 'scripts/build_docx.py'
-      - 'scripts/check_structure.py'
+      - 'scripts/apply_markdown.py'
+      - 'scripts/use_word_file.py'
+      - 'scripts/check_conversion.py'
       - 'scripts/convert_docx.py'
+      - 'scripts/word_numbering.py'
       - 'scripts/sync_sanity.py'
       - 'scripts/sanity_targets.json'
       - 'scripts/requirements.txt'
@@ -58,23 +73,41 @@ jobs:
       - name: Install dependencies
         run: pip install -r scripts/requirements.txt
 
-      # Warns (never fails) if a template gains or loses paragraphs, so a
-      # reviewer notices e.g. numbered clauses accidentally joined into one.
-      - name: Check paragraph counts
+      # A suggestion made in template.md: make a redline of the approved Word
+      # file with the suggested edits as tracked changes, for an attorney to
+      # accept or reject in Word. Nothing is changed in the repository.
+      - name: Make redlines for Markdown suggestions
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: python3 scripts/check_structure.py --base "origin/$BASE_REF"
-
-      # Fails if any words from template.md are missing from the Word file.
-      - name: Build Word files
-        run: python3 scripts/build_docx.py --out build/docx
+        run: |
+          python3 scripts/apply_markdown.py --check --base "origin/$BASE_REF" --redline-dir build/redlines | tee build-apply.txt
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
         with:
-          name: templates-docx
-          path: build/docx/*.docx
-          if-no-files-found: error
+          name: redlines-for-review
+          path: build/redlines/*.docx
+          if-no-files-found: ignore
+
+      # Blocks merging until the reviewed Word file is in the pull request:
+      # an attorney accepts or rejects the redline's changes, and
+      # scripts/use_word_file.py puts the result in place with the markdown
+      # regenerated from it. The contributor's commits stay, so they are
+      # credited when the pull request is merged.
+      - name: Attorney-approved Word file
+        if: github.event_name == 'pull_request'
+        run: |
+          if grep -q '^OK ' build-apply.txt; then
+            echo "::error::This pull request suggests changes in template.md. Download the redline from this run's artifacts, have it reviewed in Word, then add the reviewed file with: python3 scripts/use_word_file.py <template> <reviewed file>.docx"
+            exit 1
+          fi
+
+      # Fails if a template.md has lost or changed any words, links or clause
+      # numbers compared with its approved Word file.
+      - name: Check that each template.md matches its Word file
+        if: success() || failure()
+        run: python3 scripts/check_conversion.py
 
       - name: Sync to the website (Sanity)
         if: github.event_name != 'pull_request'
@@ -82,12 +115,12 @@ jobs:
           SANITY_WRITE_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}
         run: |
           if [ -n "$SANITY_WRITE_TOKEN" ]; then
-            python3 scripts/sync_sanity.py --built build/docx --apply
+            python3 scripts/sync_sanity.py --apply
           else
             echo "::warning::SANITY_WRITE_TOKEN is not set, so the website was not updated. Dry run:"
-            python3 scripts/sync_sanity.py --built build/docx
+            python3 scripts/sync_sanity.py
           fi
 
       - name: Dry run of the website sync
         if: github.event_name == 'pull_request'
-        run: python3 scripts/sync_sanity.py --built build/docx
+        run: python3 scripts/sync_sanity.py

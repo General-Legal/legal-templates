@@ -55,15 +55,16 @@ Follow the structure used by the existing templates: title, the `**Category:** /
 3. Generate the markdown:
    ```bash
    pip install -r scripts/requirements.txt
-   python3 scripts/convert_docx.py
-   python3 scripts/check_conversion.py
+   python3 scripts/convert_docx.py <slug>
+   python3 scripts/check_conversion.py <slug>
    ```
-4. Review the generated `template.md` by hand — conversion is not perfect. Check numbering, tables, and that every customizable field is in square brackets. Then run `python3 scripts/check_conversion.py` to confirm no text or links were dropped.
+   The converter writes each clause with the number Word shows for it ("4.", "4.2", "(a)", "ii."), and the check fails if any text, link or number is missing.
+4. Review the generated `template.md` on GitHub: tables, headings, and that every customizable field is in square brackets.
 5. Write `templates/<slug>/README.md` following the style guide above.
 6. Add a row to the template table in the root `README.md`, keeping it alphabetical.
-7. To publish it on general.legal/library, create its entry in the Sanity Studio, then add it to `scripts/sanity_targets.json`. After that, edits to `template.md` reach the website automatically on merge.
+7. To publish it on general.legal/library, create its entry in the Sanity Studio, then add it to `scripts/sanity_targets.json`. After that, changes to the Word file reach the website automatically on merge.
 
-After a template is imported, edit its `template.md`, not the `.docx`: the Word download is built from the markdown.
+After a template is imported, the Word file stays the source of truth. To change it, either edit `template.md` in a pull request (the workflow attaches a redline for review; once it is accepted or rejected in Word, `use_word_file.py` adds the reviewed file and regenerates `template.md`), or change the `.docx` (attorneys review it there), run `convert_docx.py` to update `template.md`, and put both in the same pull request. The check fails if they don't match or if tracked changes are left in the Word file.
 
 ## Pull Requests
 
