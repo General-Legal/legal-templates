@@ -1,11 +1,12 @@
 """
-Sync the built .docx templates to the website's Template Library (Sanity).
+Sync the approved Word templates to the website's Template Library (Sanity).
 
-Run after build_docx.py. For each repo template listed in
-sanity_targets.json, uploads build/docx/<slug>.docx and points the
-matching Sanity "template" entry at it, so general.legal/library serves
-exactly what this repository holds. The markdown here is the source of
-truth; nothing flows the other way.
+For each repo template listed in sanity_targets.json, uploads its approved
+Word file from docx-originals/ and points the matching Sanity "template"
+entry at it, so general.legal/library serves exactly the attorney-approved
+file this repository holds. The Word files are the source of truth;
+template.md is a readable copy for review on GitHub, checked against them by
+check_conversion.py. Nothing flows the other way.
 
 Usage:
     python3 scripts/sync_sanity.py                 # dry run: show what would change
@@ -22,8 +23,7 @@ Behaviour:
   descriptions, page copy and SEO fields are left to editors.
 - "sourceUrl" is set to the template's folder in this repository.
 - A file whose bytes match what Sanity already serves (same SHA-1) is not
-  re-uploaded, so an unchanged template is a no-op. build_docx.py writes
-  reproducible files for this reason.
+  re-uploaded, so an unchanged template is a no-op.
 - If an editor has an unpublished draft of an entry open, the draft gets
   the same change, so publishing it later does not undo the sync.
 - An entry missing from Sanity is reported and skipped, never created:
@@ -113,11 +113,22 @@ def build_zip(members):
     return buffer.getvalue()
 
 
+def template_map(root):
+    """convert_docx.py's TEMPLATE_MAP ({.docx name: template folder}), read
+    without importing it, so this script keeps to the standard library."""
+    import ast
+    tree = ast.parse((root / "scripts" / "convert_docx.py").read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "TEMPLATE_MAP" for t in node.targets):
+            return ast.literal_eval(node.value)
+    raise SystemExit("TEMPLATE_MAP not found in convert_docx.py")
+
+
 def main():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--built", default="build/docx", help="directory build_docx.py wrote to")
+    parser.add_argument("--source", default="docx-originals", help="directory holding the approved Word files")
     parser.add_argument("--apply", action="store_true", help="make the changes (default: dry run)")
     args = parser.parse_args()
 
@@ -129,12 +140,13 @@ def main():
                     os.environ.get("SANITY_DATASET", "production"), token)
 
     targets = json.loads((root / "scripts" / "sanity_targets.json").read_text())
-    built = (root / args.built) if not Path(args.built).is_absolute() else Path(args.built)
+    docx_dir = (root / args.source) if not Path(args.source).is_absolute() else Path(args.source)
+    stem_of = {slug: stem for stem, slug in template_map(root).items()}
 
     def docx(slug):
-        path = built / f"{slug}.docx"
+        path = docx_dir / f"{stem_of.get(slug, slug)}.docx"
         if not path.exists():
-            raise SystemExit(f"{path} not found: run build_docx.py first")
+            raise SystemExit(f"{path} not found")
         return path.read_bytes()
 
     entries = sanity.query(

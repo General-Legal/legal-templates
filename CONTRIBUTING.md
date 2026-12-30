@@ -61,9 +61,9 @@ Follow the structure used by the existing templates: title, the `**Category:** /
 4. Review the generated `template.md` by hand — conversion is not perfect. Check numbering, tables, and that every customizable field is in square brackets. Then run `python3 scripts/check_conversion.py` to confirm no text or links were dropped.
 5. Write `templates/<slug>/README.md` following the style guide above.
 6. Add a row to the template table in the root `README.md`, keeping it alphabetical.
-7. To publish it on general.legal/library, create its entry in the Sanity Studio, then add it to `scripts/sanity_targets.json`. After that, edits to `template.md` reach the website automatically on merge.
+7. To publish it on general.legal/library, create its entry in the Sanity Studio, then add it to `scripts/sanity_targets.json`. After that, changes to the Word file reach the website automatically on merge.
 
-After a template is imported, edit its `template.md`, not the `.docx`: the Word download is built from the markdown.
+After a template is imported, the Word file stays the source of truth: change the `.docx` (attorneys review it there), then run `convert_docx.py` to update `template.md`, and put both in the same pull request. The check fails if they don't match.
 
 ## Pull Requests
 
